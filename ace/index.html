@@ -1,225 +1,1298 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>【デモ】博多メンズエステ Ace（エース）｜博多駅前</title>
+
+
+<script>
+(function () {
+  // error は bubble しないのでキャプチャ段で拾う。以後に挿入される img も対象になる。
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG" || img.dataset.fallback) return;
+    // https://<domain>/cdn-cgi/image/<options>/<元URL> → <元URL>
+    var raw = img.src.replace(/^https:\/\/[^/]+\/cdn-cgi\/image\/[^/]+\//, "");
+    // R2 のサムネイル (issue #1772): https://<media>/thumbs/v1/w<幅>/<元のキー>.webp → https://<media>/<元のキー>
+    if (raw === img.src) raw = img.src.replace(/^(https:\/\/[^/]+\/)thumbs\/v1\/w\d+\/(.+)\.webp$/, "$1$2");
+    if (raw === img.src || raw.indexOf("https://") !== 0) return;
+    img.dataset.fallback = "1";
+    img.src = raw;
+  }, true);
+})();
+</script>
+
+<meta name="theme-color" content="#f4f0e8">
+<link rel="manifest" href="#">
+
+<script>
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    window.__mnA2hsEvent = e;
+    window.dispatchEvent(new CustomEvent('mn:a2hs-ready'));
+  });
+  window.addEventListener('appinstalled', function () {
+    // 恒久フラグにするとアンインストール後に再誘導できなくなるので期限付きで抑制する
+    try {
+      localStorage.setItem('mn-a2hs-installed-until', String(Date.now() + 180 * 24 * 60 * 60 * 1000));
+    } catch (e) {}
+  });
+</script>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ACE">
+<link rel="apple-touch-icon" href="https://media.men-esthe.co.jp/stores/h5eH74jG/logo_31aa.jpg">
+<link rel="icon" href="#" type="image/svg+xml">
+
+<title>博多メンズエステ ACE（エース）｜心ほどける、特別なひととき。</title>
+
+<meta name="description" content="心ほどける、特別なひととき。">
+<link rel="canonical" href="https://ace.demo.localhost/">
+<meta property="og:title" content="博多メンズエステ ACE（エース）｜心ほどける、特別なひととき。">
+<meta property="og:description" content="心ほどける、特別なひととき。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ace.demo.localhost/">
+<meta property="og:image" content="https://media.men-esthe.co.jp/stores/h5eH74jG/cover_4bfc.webp">
+<meta property="og:site_name" content="博多メンズエステ ACE（エース）">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "name": "Ace（エース）", "url": "https://ace.demo.localhost", "description": "福岡・福岡市博多区博多駅前 メンズエステ「Ace（エース）」\r\n\r\n博多駅周辺にある『Ace【エース】』は、エリアトップクラスの人気店なんだとか！\r\nまるで彼女の家に遊びに来た、みたいな感覚で楽しめるメンズエステ店☆\r\nキレイなワンルームにて、厳選美女がおもてなししてくるそうだから、\r\n日頃の疲れも吹き飛ぶことでしょう！\r\n気になるコースは【基本コース】が70分・90分・120分とあり、\r\nさらにコスプレを楽しめるオプションもあるとのこと！\r\n\r\n少しでも気になる方は、ぜひ一度利用してみてはいかがでしょうか！", "telephone": "090-3855-8642", "image": "https://media.men-esthe.co.jp/stores/h5eH74jG/logo_31aa.jpg", "address": {"@type": "PostalAddress", "addressCountry": "JP", "addressRegion": "福岡県", "streetAddress": "福岡県福岡市博多区博多駅前"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#F3F9FB; --paper:#FFFFFF; --ink:#23404A; --muted:#6E8C96; --line:#D6E8EE;
-    --acc:#2E9CB3; --acc-ink:#FFFFFF; --deep:#1D3A45;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  img{max-width:100%;height:auto;display:block}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  .demo-bar{background:var(--deep);color:#E3F1F5;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.06em}
-  /* header */
-  header{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .brand img{height:40px;width:auto}
-  .brand span{font-family:"Manrope",sans-serif;font-weight:600;letter-spacing:.18em;font-size:14px}
-  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.06em}
-  nav a{text-decoration:none;color:var(--muted)}
-  nav a:hover{color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 26px;font-weight:600;font-size:14px;letter-spacing:.06em;text-decoration:none;transition:opacity .2s}
-  .btn:hover{opacity:.85}
-  .btn-acc{background:var(--acc);color:var(--acc-ink)}
-  .btn-line{border:1px solid var(--ink);color:var(--ink)}
-  @media (max-width:820px){nav{display:none}}
-  /* hero */
-  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#EAF6FA 0%,#F7FBFC 55%,#DDEFF4 100%);color:var(--ink)}
-  .hero .wrap{padding-top:88px;padding-bottom:88px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-  .hero .eyebrow{font-family:"Manrope",sans-serif;letter-spacing:.32em;font-size:12px;color:var(--acc)}
-  .hero h1{font-family:"Noto Serif JP",serif;font-weight:600;font-size:clamp(28px,4.2vw,44px);line-height:1.45;margin:14px 0 18px;text-wrap:balance}
-  .hero p{color:var(--muted);max-width:30em}
-  .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .hero .cta .btn-line{border-color:var(--ink);color:var(--ink)}
-  .hero .visual{justify-self:center;width:100%;max-width:380px;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(35,64,74,.18)}
-  .hero .meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:13px;color:var(--muted)}
-  @media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:24px;padding-bottom:48px}.hero .visual{order:-1}}
-  /* sections */
-  section.block{padding:72px 0;border-bottom:1px solid var(--line)}
-  section.block.alt{background:var(--paper)}
-  .head{text-align:center;margin-bottom:36px}
-  .head .en{font-family:"Manrope",sans-serif;letter-spacing:.32em;font-size:12px;color:var(--acc)}
-  .head h2{font-family:"Noto Serif JP",serif;font-weight:600;font-size:26px;margin:6px 0 0;text-wrap:balance}
-  .head p{color:var(--muted);font-size:13px;margin:8px 0 0}
-  .widget{max-width:760px;margin:0 auto}
-  .widget.wide{max-width:960px}
-  .note{max-width:760px;margin:14px auto 0;color:var(--muted);font-size:12px;text-align:center}
-  /* price */
-  .price{max-width:640px;margin:0 auto;display:grid;gap:12px}
-  .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 4px;border-bottom:1px dashed var(--line)}
-  .row b{font-weight:500}
-  .row .yen{font-family:"Manrope",sans-serif;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
-  .sub{margin-top:30px;font-size:13px;color:var(--muted);text-align:center;letter-spacing:.2em}
-  /* access */
-  .access{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px}
-  .card dt{font-size:12px;color:var(--muted);letter-spacing:.12em;margin-top:14px}
-  .card dt:first-child{margin-top:0}
-  .card dd{margin:2px 0 0;font-weight:500}
-  @media (max-width:820px){.access{grid-template-columns:1fr}}
-  /* promise */
-  .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .promise .card .no{font-family:"Manrope",sans-serif;color:var(--acc);font-weight:600;letter-spacing:.2em;font-size:12px}
-  .promise .card h3{font-family:"Noto Serif JP",serif;font-weight:600;font-size:18px;margin:8px 0 8px}
-  .promise .card p{margin:0;color:var(--muted);font-size:14px}
-  @media (max-width:820px){.promise{grid-template-columns:1fr}}
-  footer{background:var(--deep);color:#CFE3EA;padding:48px 0 120px;font-size:13px}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-  footer small{color:#8FB0BB}
-  /* bottom bar (smartphone) */
-  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(29,58,69,.96)}
-  .bar a{flex:1}
-  @media (max-width:820px){.bar{display:flex}}
-</style>
-</head>
-<body>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Zen+Old+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://men-esthe.co.jp/static/css/sites/paxs.css">
 
-<div class="demo-bar">これはメンエスなうの公式サイト制作のデモページです（出勤・タイムライン・推しコメはメンエスなうの実際のデータを表示しています）</div>
+<script defer src="https://men-esthe.co.jp/static/js/a2hsPrompt.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top"><span style="font-family:'Noto Serif JP',serif;font-size:22px;letter-spacing:.12em;color:var(--acc)">ACE</span><span style="color:var(--muted);font-size:11px">HAKATA MEN'S ESTHE</span></a>
-    <nav><ul>
-      <li><a href="#schedule">本日の出勤</a></li>
-      <li><a href="#pickup">おすすめ</a></li>
-      <li><a href="#timeline">タイムライン</a></li>
-      <li><a href="#price">料金</a></li>
-      <li><a href="#access">アクセス</a></li>
-    </ul></nav>
-    <a class="btn btn-acc" href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener">WEB予約</a>
+<style>.px-hero-banner{aspect-ratio:3/4;max-height:calc(100svh - 4rem - 1px)}@media (min-width:64rem){.px-hero-banner{aspect-ratio:16/9;max-height:calc(100svh - 5rem - 1px)}}</style>
+<style>:root{--color-page:#f2f8fa;--color-page2:#e6f1f5;--color-panel:#d8e9ef;--color-card:#16343f09;--color-card-solid:#f9fcfd;
+--color-line:#1b4a5a29;--color-soft:#1b4a5a0f;--color-acc:#1f7e98;--color-acc2:#17667c;--color-ink:#16343f;--color-muted:#4f6a74;
+--color-faint:#5a7580;--color-cta-ink:#f4fbfd;--color-night:#12303a;--color-acc-lt:#9fd6e4}</style>
+<meta name="robots" content="noindex, nofollow"></head>
+<body class="bg-page font-sans text-ink antialiased pb-24 lg:pb-0"><div style="background:#12303a;color:#e3f1f5;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.05em;font-family:sans-serif">メンエスなう 公式サイト制作のデモです（出勤・セラピスト・料金はメンエスなうの実際のデータを表示しています）</div>
+
+
+<a href="#main" class="sr-only z-50 rounded-full bg-acc px-5 py-2.5 text-[13px] font-semibold text-cta-ink focus:not-sr-only focus:fixed focus:px-5 focus:py-2.5 focus:left-4 focus:top-4">本文へスキップ</a>
+
+
+<header x-data="{ menu: false, scrolled: false }" @scroll.window.passive="scrolled = window.scrollY > 24"
+        :class="scrolled ? 'border-line bg-page/85 backdrop-blur-xl' : 'border-transparent bg-page'"
+        class="sticky top-0 z-40 border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-500 ease-[var(--ease-px)]">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 lg:h-20 lg:px-6">
+    <a href="/mn-demo/ace/" class="min-w-0">
+      
+      <span class="block truncate font-latin text-xl font-medium tracking-[0.08em] text-acc">ACE</span>
+      
+    </a>
+
+    
+    <nav aria-label="メインメニュー" class="hidden shrink-0 items-center whitespace-nowrap lg:flex">
+      <a href="/mn-demo/ace/schedule/"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">出勤表</a>
+      <a href="/mn-demo/ace/therapists/"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">セラピスト</a>
+      <a href="/mn-demo/ace/pricing/"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">料金</a>
+      <a href="/mn-demo/ace/access/"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">アクセス</a>
+      <a href="#"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">ブログ</a>
+      <a href="#"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">求人</a>
+      <a href="tel:09038558642" aria-label="TEL 090-3855-8642（電話をかける）" class="ml-5 inline-flex items-baseline gap-1.5 whitespace-nowrap py-2 text-ink transition-colors duration-300 hover:text-acc"><span class="font-latin text-[10px] font-medium tracking-[0.28em] text-faint">TEL</span><span class="font-latin text-[15px] font-light tracking-[0.06em]">090-3855-8642</span></a>
+      <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="px-btn px-btn-olive ml-5 rounded-full bg-acc px-6 py-2.5 text-[13px] font-semibold tracking-[0.16em] text-cta-ink hover:bg-acc2">WEB予約</a>
+    </nav>
+    
+
+    <button type="button" @click="menu = true" aria-label="MENU（メニューを開く）" :aria-expanded="menu"
+            class="px-btn group flex h-10 shrink-0 items-center gap-3 rounded-full px-1 text-[11px] font-medium tracking-[0.28em] text-ink lg:hidden">
+      <span class="font-latin">MENU</span>
+      <span class="flex w-6 flex-col gap-[5px]" aria-hidden="true"><span class="h-px w-6 bg-current"></span><span class="h-px w-4 self-end bg-current transition-[width] duration-300 group-hover:w-6"></span></span>
+    </button>
   </div>
+  
+  
+
+  
+  <template x-teleport="body">
+  <div x-show="menu" x-cloak class="fixed inset-0 z-50 bg-page/95 backdrop-blur-xl lg:hidden" @keydown.escape.window="menu = false"
+       role="dialog" aria-modal="true" aria-label="メニュー"
+       x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+       x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+    <div class="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <div class="flex h-16 items-center justify-between">
+        <span class="font-latin text-xl font-medium tracking-[0.08em] text-acc">ACE</span>
+        <button type="button" @click="menu = false" aria-label="CLOSE（閉じる）"
+                class="px-btn flex h-10 items-center gap-3 px-1 font-latin text-[11px] font-medium tracking-[0.28em] text-muted">
+          CLOSE
+          <span class="relative block size-5" aria-hidden="true"><span class="absolute left-0 top-1/2 h-px w-5 rotate-45 bg-current"></span><span class="absolute left-0 top-1/2 h-px w-5 -rotate-45 bg-current"></span></span>
+        </button>
+      </div>
+      
+      <nav aria-label="メニュー" class="px-stagger mt-10 flex flex-col" x-data="{ shown: false }"
+           x-effect="if (menu) { requestAnimationFrame(() => requestAnimationFrame(() => shown = true)) } else { shown = false }"
+           :class="shown && 'is-open'">
+        <a href="/mn-demo/ace/schedule/" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">出勤表</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">SCHEDULE</span></a>
+        <a href="/mn-demo/ace/therapists/" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">セラピスト</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">THERAPIST</span></a>
+        <a href="/mn-demo/ace/pricing/" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">料金システム</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">SYSTEM</span></a>
+        <a href="/mn-demo/ace/access/" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">アクセス</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">ACCESS</span></a>
+        <a href="#" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">ブログ</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">BLOG</span></a>
+        <a href="#" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">お知らせ</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">NEWS</span></a>
+        <a href="#" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">タイムライン</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">TIMELINE</span></a>
+        <a href="#" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">セラピスト求人</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">RECRUIT</span></a>
+      </nav>
+      <div class="mt-auto grid gap-3 pt-10">
+        <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="px-btn px-btn-olive rounded-full bg-acc py-4 text-center text-sm font-semibold tracking-[0.18em] text-cta-ink">WEB予約</a>
+        <a href="tel:090-3855-8642" class="px-btn rounded-full border border-ink/20 py-4 text-center text-sm tracking-[0.18em] text-ink">電話で予約する</a>
+        <a href="https://line.me/ti/p/4IG9QE5IhH" rel="noopener" target="_blank" class="px-btn rounded-full border border-ink/20 py-4 text-center text-sm tracking-[0.18em] text-ink">LINE で予約する</a>
+      </div>
+    </div>
+  </div>
+  </template>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
+<main id="main">
+
+
+
+
+
+<section data-hero-mode="banner" class="bg-night text-cta-ink">
+  <div class="relative overflow-hidden bg-night">
+    <picture aria-hidden="true">
+      <source media="(min-width: 1024px)" srcset="/mn-demo/ace/hero_pc.jpg">
+      <img src="/mn-demo/ace/hero_sp.jpg" alt="" fetchpriority="high" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl">
+    </picture>
+    <div class="px-hero-banner relative mx-auto">
+      <picture>
+        <source media="(min-width: 1024px)" srcset="/mn-demo/ace/hero_pc.jpg">
+        <img src="/mn-demo/ace/hero_sp.jpg" alt="ACE 心ほどける、特別なひととき。" fetchpriority="high" class="px-banner-img absolute inset-0 h-full w-full object-contain">
+      </picture>
+    </div>
+  </div>
+  <div class="px-rise mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-10 text-center lg:px-6 lg:py-14">
+    <h1 class="sr-only">心ほどける、特別なひととき。</h1>
+    
+    <a href="#today" class="group inline-flex items-center gap-4 rounded-full bg-white/10 py-2 pl-2 pr-5 text-left ring-1 ring-white/15 transition-colors duration-300 hover:bg-white/15">
+      <span class="flex -space-x-3">
+        
+        <span class="relative size-10 overflow-hidden rounded-full bg-page2 ring-2 ring-night">
+          <img src="https://media.men-esthe.co.jp/therapists/gLgVNJX3/avatar_50ee.webp" alt="しいな" class="h-full w-full object-cover object-top">
+        </span>
+        
+        <span class="relative size-10 overflow-hidden rounded-full bg-page2 ring-2 ring-night">
+          <img src="https://media.men-esthe.co.jp/therapists/St9XUWQz/avatar_0df9.webp" alt="せりな" class="h-full w-full object-cover object-top">
+        </span>
+        
+        <span class="relative size-10 overflow-hidden rounded-full bg-page2 ring-2 ring-night">
+          <img src="https://media.men-esthe.co.jp/therapists/ZYVFUKzH/avatar_6985.webp" alt="みみ" class="h-full w-full object-cover object-top">
+        </span>
+        
+        <span class="relative size-10 overflow-hidden rounded-full bg-page2 ring-2 ring-night">
+          <img src="https://media.men-esthe.co.jp/therapists/jQ6odM9T/avatar_0427.webp" alt="ひめか" class="h-full w-full object-cover object-top">
+        </span>
+        
+        <span class="relative size-10 overflow-hidden rounded-full bg-page2 ring-2 ring-night">
+          <img src="https://media.men-esthe.co.jp/therapists/k92xUGIo/avatar_4dcb.webp" alt="あき" class="h-full w-full object-cover object-top">
+        </span>
+        
+      </span>
+      <span class="text-[12px] leading-snug tracking-[0.08em]">
+        <span class="flex items-center gap-2 font-semibold"><span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok-lt text-ok-lt"></span>ただいま 14名 出勤</span>
+        <span class="text-cta-ink/75">本日の出勤を見る</span>
+      </span>
+    </a>
+    
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="px-btn px-btn-olive group inline-flex items-center gap-3 rounded-full bg-acc py-4 pl-8 pr-6 text-[14px] font-semibold tracking-[0.18em] text-cta-ink hover:bg-acc2">
+        WEB予約する
+        <svg class="size-4 transition-transform duration-500 ease-[var(--ease-px)] group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+      </a>
+      
+      <a href="tel:090-3855-8642" class="px-btn rounded-full border border-white/30 px-7 py-4 text-[13px] tracking-[0.12em] text-cta-ink hover:border-white/60">電話で予約<span class="ml-3 font-latin text-[15px] tracking-[0.04em]">090-3855-8642</span></a>
+      
+    </div>
+  </div>
+</section>
+
+
+
+
+<section data-info-strip class="bg-page2">
+  <dl class="mx-auto grid max-w-6xl grid-cols-2 gap-y-2 px-1 py-4 lg:grid-cols-4 lg:divide-x lg:divide-line lg:py-6">
+    
+    <div class="px-5 py-4">
+      <dt class="font-latin text-[10px] font-semibold tracking-[0.3em] text-acc">OPEN</dt>
+      <dd class="mt-2 line-clamp-2 text-[13px] leading-relaxed tracking-[0.05em] text-ink" title="11:00～翌 05:00">11:00～翌 05:00</dd>
+    </div>
+    
+    
+    <div class="px-5 py-4">
+      <dt class="font-latin text-[10px] font-semibold tracking-[0.3em] text-acc">ACCESS</dt>
+      <dd class="mt-2 line-clamp-2 text-[13px] leading-relaxed tracking-[0.05em] text-ink">博多駅前</dd>
+    </div>
+    
+    
+    
+    <div class="px-5 py-4">
+      <dt class="font-latin text-[10px] font-semibold tracking-[0.3em] text-acc">TEL</dt>
+      <dd class="mt-1.5 truncate"><a href="tel:090-3855-8642" class="font-latin text-[19px] font-light tracking-[0.06em] text-ink transition-colors duration-300 hover:text-acc">090-3855-8642</a></dd>
+    </div>
+    
+  </dl>
+</section>
+
+
+
+<script id="luxe-roster-live" type="application/json">[{"puid": "7D7LNeEe", "slug": "7D7LNeEe", "name": "\u304b\u308a\u306a", "img": "https://media.men-esthe.co.jp/therapists/7D7LNeEe/avatar_4c52.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "zMzH9P7g", "slug": "zMzH9P7g", "name": "\u308a\u3042", "img": "https://media.men-esthe.co.jp/therapists/zMzH9P7g/avatar_7a4b.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "jQ6odM9T", "slug": "jQ6odM9T", "name": "\u3072\u3081\u304b", "img": "https://media.men-esthe.co.jp/therapists/jQ6odM9T/avatar_0427.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "Rv5Zjgrn", "slug": "Rv5Zjgrn", "name": "\u306a\u304e", "img": "https://media.men-esthe.co.jp/therapists/Rv5Zjgrn/avatar_bbb8.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "k92xUGIo", "slug": "k92xUGIo", "name": "\u3042\u304d", "img": "https://media.men-esthe.co.jp/therapists/k92xUGIo/avatar_4dcb.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "yhjtxuLn", "slug": "yhjtxuLn", "name": "\u308a\u3093", "img": "https://media.men-esthe.co.jp/therapists/yhjtxuLn/avatar_1551.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "sJWjS0pM", "slug": "sJWjS0pM", "name": "\u3042\u3086\u307f", "img": "https://media.men-esthe.co.jp/therapists/sJWjS0pM/avatar_f356.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "St9XUWQz", "slug": "St9XUWQz", "name": "\u305b\u308a\u306a", "img": "https://media.men-esthe.co.jp/therapists/St9XUWQz/avatar_0df9.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "pMULO59h", "slug": "pMULO59h", "name": "\u308a\u308a", "img": "https://media.men-esthe.co.jp/therapists/pMULO59h/avatar_722b.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "VO0cCgUj", "slug": "VO0cCgUj", "name": "\u308a\u305c", "img": "https://media.men-esthe.co.jp/therapists/VO0cCgUj/avatar_9139.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "LffP4hKC", "slug": "LffP4hKC", "name": "\u3089\u3044", "img": "https://media.men-esthe.co.jp/therapists/LffP4hKC/avatar_fef1.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "HTH3lvlu", "slug": "HTH3lvlu", "name": "\u308b\u306a", "img": "https://media.men-esthe.co.jp/therapists/HTH3lvlu/avatar_dca2.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "cpc9jlLg", "slug": "cpc9jlLg", "name": "\u3046\u3086", "img": "https://media.men-esthe.co.jp/therapists/cpc9jlLg/avatar_c5a6.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "9HY0Rd4I", "slug": "9HY0Rd4I", "name": "\u308b\u306d", "img": "https://media.men-esthe.co.jp/therapists/9HY0Rd4I/avatar_63d7.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "XWDyIkhG", "slug": "XWDyIkhG", "name": "\u3089\u3093", "img": "https://media.men-esthe.co.jp/therapists/XWDyIkhG/avatar_fc5d.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "dtdA6gPx", "slug": "dtdA6gPx", "name": "\u3042\u307e\u306d", "img": "https://media.men-esthe.co.jp/therapists/dtdA6gPx/avatar_3676.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "dt58igPx", "slug": "dt58igPx", "name": "\u304f\u308b\u307f", "img": "https://media.men-esthe.co.jp/therapists/dt58igPx/avatar_e9cd.webp", "status": "finished", "start": "", "call_only": false}, {"puid": "vqqkxQJC", "slug": "vqqkxQJC", "name": "\u306e\u3069\u304b", "img": "https://media.men-esthe.co.jp/therapists/vqqkxQJC/avatar_7735.webp", "status": "", "start": "", "call_only": false}, {"puid": "WddJi9mF", "slug": "WddJi9mF", "name": "\u3057\u304a\u308a", "img": "https://media.men-esthe.co.jp/therapists/WddJi9mF/avatar_af28.webp", "status": "", "start": "", "call_only": false}, {"puid": "ZYVFUKzH", "slug": "ZYVFUKzH", "name": "\u307f\u307f", "img": "https://media.men-esthe.co.jp/therapists/ZYVFUKzH/avatar_6985.webp", "status": "", "start": "", "call_only": false}, {"puid": "gLgVNJX3", "slug": "gLgVNJX3", "name": "\u3057\u3044\u306a", "img": "https://media.men-esthe.co.jp/therapists/gLgVNJX3/avatar_50ee.webp", "status": "", "start": "", "call_only": false}, {"puid": "x3xkFz0Z", "slug": "x3xkFz0Z", "name": "\u3086\u3046", "img": "https://media.men-esthe.co.jp/therapists/x3xkFz0Z/avatar_41d0.webp", "status": "", "start": "", "call_only": false}, {"puid": "BQBPwHuy", "slug": "BQBPwHuy", "name": "\u308a\u305a", "img": "https://media.men-esthe.co.jp/therapists/BQBPwHuy/avatar_3224.webp", "status": "", "start": "", "call_only": false}, {"puid": "jJjOYdM9", "slug": "jJjOYdM9", "name": "\u3048\u308b", "img": "https://media.men-esthe.co.jp/therapists/jJjOYdM9/avatar_5bd5.webp", "status": "", "start": "", "call_only": false}, {"puid": "YoYS15oG", "slug": "YoYS15oG", "name": "\u304b\u308c\u3093", "img": "https://media.men-esthe.co.jp/therapists/YoYS15oG/avatar_b925.webp", "status": "", "start": "", "call_only": false}, {"puid": "9d9nERd4", "slug": "9d9nERd4", "name": "\u3089\u3089", "img": "https://media.men-esthe.co.jp/therapists/9d9nERd4/avatar_d5ee.webp", "status": "", "start": "", "call_only": false}, {"puid": "O7OgmATS", "slug": "O7OgmATS", "name": "\u304b\u308b\u3042", "img": "https://media.men-esthe.co.jp/therapists/O7OgmATS/avatar_6459.webp", "status": "", "start": "", "call_only": false}, {"puid": "gLgwDJX3", "slug": "gLgwDJX3", "name": "\u3057\u306e", "img": "https://media.men-esthe.co.jp/therapists/gLgwDJX3/avatar_2279.webp", "status": "", "start": "", "call_only": false}, {"puid": "JhJ7Dtak", "slug": "JhJ7Dtak", "name": "\u3042\u3080", "img": "https://media.men-esthe.co.jp/therapists/JhJ7Dtak/avatar_38f8.webp", "status": "", "start": "", "call_only": false}, {"puid": "5b5UU6VG", "slug": "5b5UU6VG", "name": "\u3048\u307f\u308a", "img": "https://media.men-esthe.co.jp/therapists/5b5UU6VG/avatar_b002.webp", "status": "", "start": "", "call_only": false}, {"puid": "WjWl49mF", "slug": "WjWl49mF", "name": "\u3086\u305a", "img": "https://media.men-esthe.co.jp/therapists/WjWl49mF/avatar_3f45.webp", "status": "", "start": "", "call_only": false}, {"puid": "SxGeKUWQ", "slug": "SxGeKUWQ", "name": "\u307f\u3042", "img": "https://media.men-esthe.co.jp/therapists/SxGeKUWQ/avatar_2280.webp", "status": "", "start": "", "call_only": false}, {"puid": "grB4JX3Z", "slug": "grB4JX3Z", "name": "\u306d\u306d", "img": "https://media.men-esthe.co.jp/therapists/grB4JX3Z/avatar_6752.webp", "status": "", "start": "", "call_only": false}, {"puid": "Rv6yjgrn", "slug": "Rv6yjgrn", "name": "\u307f\u3055\u3068", "img": "https://media.men-esthe.co.jp/therapists/Rv6yjgrn/avatar_2ac8.webp", "status": "", "start": "", "call_only": false}, {"puid": "0yND4K3O", "slug": "0yND4K3O", "name": "\u307f\u305a\u304d", "img": "https://media.men-esthe.co.jp/therapists/0yND4K3O/avatar_5337.webp", "status": "", "start": "", "call_only": false}, {"puid": "zaJ1P7g6", "slug": "zaJ1P7g6", "name": "\u3055\u306a", "img": "https://media.men-esthe.co.jp/therapists/zaJ1P7g6/avatar_c34b.webp", "status": "", "start": "", "call_only": false}, {"puid": "grbRJX3Z", "slug": "grbRJX3Z", "name": "\u3059\u3044", "img": "https://media.men-esthe.co.jp/therapists/grbRJX3Z/avatar_b231.webp", "status": "", "start": "", "call_only": false}, {"puid": "fRqJuvBL", "slug": "fRqJuvBL", "name": "\u3057\u3085\u308a", "img": "https://media.men-esthe.co.jp/therapists/fRqJuvBL/avatar_3ed8.webp", "status": "", "start": "", "call_only": false}, {"puid": "wizi79sT", "slug": "wizi79sT", "name": "\u307e\u3086", "img": "https://media.men-esthe.co.jp/therapists/wizi79sT/avatar_04a9.webp", "status": "", "start": "", "call_only": false}, {"puid": "ujXRNn9e", "slug": "ujXRNn9e", "name": "\u3055\u3048", "img": "https://media.men-esthe.co.jp/therapists/ujXRNn9e/avatar_1028.webp", "status": "", "start": "", "call_only": false}, {"puid": "mWTvacuf", "slug": "mWTvacuf", "name": "\u30b1\u30a4", "img": "https://media.men-esthe.co.jp/therapists/mWTvacuf/avatar_685e.webp", "status": "", "start": "", "call_only": false}, {"puid": "Dc1y2Auk", "slug": "Dc1y2Auk", "name": "\u3081\u308b", "img": "https://media.men-esthe.co.jp/therapists/Dc1y2Auk/avatar_92e4.webp", "status": "", "start": "", "call_only": false}, {"puid": "A8xawO3Q", "slug": "A8xawO3Q", "name": "\u3042\u3044", "img": "https://media.men-esthe.co.jp/therapists/A8xawO3Q/avatar_04e9.webp", "status": "", "start": "", "call_only": false}, {"puid": "GbVnWfFE", "slug": "GbVnWfFE", "name": "\u3072\u3081\u306e", "img": "https://media.men-esthe.co.jp/therapists/GbVnWfFE/avatar_52c6.webp", "status": "", "start": "", "call_only": false}, {"puid": "e03hEMwL", "slug": "e03hEMwL", "name": "\u3082\u304b", "img": "https://media.men-esthe.co.jp/therapists/e03hEMwL/avatar_fe82.webp", "status": "", "start": "", "call_only": false}, {"puid": "LkvwhKCo", "slug": "LkvwhKCo", "name": "\u3086\u304d\u306a", "img": "https://media.men-esthe.co.jp/therapists/LkvwhKCo/avatar_9f60.webp", "status": "", "start": "", "call_only": false}, {"puid": "NdkDIMXp", "slug": "NdkDIMXp", "name": "\u307f\u306a\u307f", "img": "https://media.men-esthe.co.jp/therapists/NdkDIMXp/avatar_1492.webp", "status": "", "start": "", "call_only": false}]</script>
+<section x-data="luxePersonalStrip()" x-show="focus || oshi.length" x-cloak class="mx-auto max-w-6xl px-4 pt-6">
+  <template x-if="focus && !hidden">
+    <div class="reveal in relative flex items-center gap-3 rounded-card border border-acc/40 bg-card p-3.5">
+      <a :href="'/therapists/' + focus.slug + '/'" class="size-14 flex-none overflow-hidden rounded-full bg-page2">
+        <img x-show="focus.img" :src="focus.img" :alt="focus.name" class="h-full w-full object-cover">
+      </a>
+      <div class="min-w-0 flex-1">
+        <p class="font-latin text-[10px] tracking-[0.3em] text-acc">WELCOME BACK</p>
+        <p class="truncate text-[13px] font-semibold text-ink" x-text="headline"></p>
+        <p class="text-[11px] text-muted" x-text="availText(focus)"></p>
+      </div>
+      <a x-show="!focus.call_only" :href="bookUrl(focus)" class="flex-none rounded-full bg-acc px-4 py-2 text-[11px] font-bold tracking-[0.05em] text-cta-ink" x-text="booking ? '同じ内容で予約' : '予約する'"></a>
+      
+      <a x-show="focus.call_only" href="tel:090-3855-8642" class="flex-none rounded-full bg-acc px-4 py-2 text-[11px] font-bold tracking-[0.05em] text-cta-ink">電話で予約する</a>
+      <button type="button" @click="dismiss()" aria-label="閉じる" class="absolute -right-1.5 -top-1.5 flex size-6 items-center justify-center rounded-full border border-line bg-page text-[10px] text-muted">&#10005;</button>
+    </div>
+  </template>
+
+  <template x-if="oshi.length">
+    <div class="mt-3">
+      <p class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.1em] text-muted">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="text-acc"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5.7 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        あなたの推し <span class="text-[9px] font-normal text-faint">この端末だけに保存</span>
+      </p>
+      <div class="hscroll mt-2">
+        <template x-for="t in oshi" :key="t.puid">
+          <div class="relative w-32 overflow-hidden rounded-card border border-line bg-card-solid">
+            <a :href="'/therapists/' + t.slug + '/'" class="block aspect-[3/4] bg-page2">
+              <img x-show="t.img" :src="t.img" :alt="t.name" loading="lazy" class="h-full w-full object-cover">
+            </a>
+            <div class="p-2">
+              <p class="truncate font-display text-[12px] tracking-[0.08em] text-ink" x-text="t.name"></p>
+              <p class="mt-0.5 truncate text-[10px]" :class="t.status === 'available' || t.status === 'on_duty' ? 'text-ok' : 'text-muted'" x-text="statusText(t)"></p>
+              <a x-show="!t.call_only" :href="bookUrl(t)" class="mt-1.5 block rounded-full border border-line py-1 text-center text-[10px] font-semibold text-ink transition hover:border-acc">予約</a>
+              <a x-show="t.call_only" href="tel:090-3855-8642" class="mt-1.5 block rounded-full border border-line py-1 text-center text-[10px] font-semibold text-ink transition hover:border-acc">電話で予約する</a>
+            </div>
+            <button type="button" @click="unlike(t.puid)" aria-label="推しを解除" class="absolute right-1 top-1 flex size-5 items-center justify-center rounded-full bg-black/50 text-[9px] text-white">&#10005;</button>
+          </div>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    function luxePersonalStrip() {
+      var P = window.luxePersonal;
+      var live = {};
+      JSON.parse(document.getElementById('luxe-roster-live').textContent).forEach(function (t) { live[t.puid] = t; });
+      // 保存しているのは puid だけ。名前・画像・今日の状況は roster_live で引く（退店・非公開は出さない）
+      function resolve(puid) { return live[puid] || null; }
+      var booking = P ? P.lastBooking() : null;
+      var lastView = P ? P.views()[0] : null;
+      var focusPuid = (booking && booking.therapist_puid) || (lastView && lastView.puid) || '';
+      return {
+        booking: booking,
+        focus: focusPuid ? resolve(focusPuid) : null,
+        oshi: P ? P.oshi().map(resolve).filter(Boolean) : [],
+        hidden: P ? P.hidden() : true,
+        get headline() {
+          if (this.booking && this.booking.course_name) return 'おかえりなさい。前回は' + this.focus.name + 'と' + this.booking.course_name + 'でした';
+          if (this.booking) return 'おかえりなさい。前回は' + this.focus.name + 'をご指名でした';
+          return '前回見ていた ' + this.focus.name;
+        },
+        statusText: function (t) {
+          return { available: '今すぐ案内OK', on_duty: '出勤中', scheduled: '本日 ' + (t.start || '') + '〜', finished: '本日は退勤済み' }[t.status] || '本日は出勤なし';
+        },
+        availText: function (t) {
+          return { available: 'いま、すぐご案内できます', on_duty: '出勤中です', scheduled: '今日は ' + (t.start || '') + ' から出勤', finished: '本日は退勤しました' }[t.status] || '次回の出勤は出勤表をご確認ください';
+        },
+        bookUrl: function (t) {
+          var q = '/booking/?therapist=' + encodeURIComponent(t.puid);
+          if (this.booking && this.booking.course_id && this.booking.therapist_puid === t.puid) q += '&course=' + encodeURIComponent(this.booking.course_id);
+          return q;
+        },
+        unlike: function (puid) { P.toggleOshi(puid); this.oshi = this.oshi.filter(function (t) { return t.puid !== puid; }); },
+        dismiss: function () { P.hide(); this.hidden = true; },
+      };
+    }
+  </script>
+</section>
+
+
+
+<section class="px-6 py-28 lg:py-44">
+  <div class="mx-auto max-w-4xl text-center">
+    <p class="reveal font-latin text-[11px] font-semibold tracking-[0.32em] text-acc">PAX <span class="mx-2 font-sans font-normal text-faint">―</span><span class="font-sans font-normal tracking-[0.2em] text-muted">ラテン語で、安らぎ。</span></p>
+    <p class="px-words mt-10 font-display text-[25px] font-medium leading-[2] tracking-[0.14em] text-ink sm:text-[32px] lg:text-[44px] lg:leading-[1.9]">
+      <span class="px-word">一日の終わりに、</span><br>
+      <span class="px-word">指先が、</span><span class="px-word">疲れをほどく。</span><br>
+      <span class="px-word text-acc">ここから先は、</span><wbr><span class="px-word text-acc">あなたの時間。</span>
+    </p>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<section id="today" class="mx-auto max-w-6xl px-6 pt-28 lg:pt-36">
+  
+<div class="reveal mb-10 lg:mb-14 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+  <div>
+    <p class="px-eyebrow font-latin text-[11px] font-semibold tracking-[0.32em] text-acc">TODAY</p>
+    <h2 class="mt-4 font-display text-[26px] font-medium leading-snug tracking-[0.12em] text-ink lg:text-[36px]">本日の出勤</h2>
+  </div>
+  
+  <a href="/mn-demo/ace/schedule/" class="group flex shrink-0 items-center gap-3 rounded-full border border-line px-5 py-2.5 text-[12px] tracking-[0.16em] text-ink transition-colors duration-300 hover:border-acc hover:text-acc">
+    週間出勤表
+    <svg class="size-3.5 transition-transform duration-500 ease-[var(--ease-px)] group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+  </a>
+  
+</div>
+
+
+  
+  <div x-data="{ tab: 0 }" class="reveal">
+    
+
+    
+    <div x-show="tab === 0" 
+         class="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
+      
+      <a href="/mn-demo/ace/therapists/gLgVNJX3/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/gLgVNJX3/avatar_50ee.webp" alt="しいな" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+          <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-card-solid/90 px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] text-ink backdrop-blur-md">
+            <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">しいな<span class="ml-1.5 font-sans text-[11px] text-muted">23</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">11:00 – 18:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/St9XUWQz/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/St9XUWQz/avatar_0df9.webp" alt="せりな" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+          <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-card-solid/90 px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] text-ink backdrop-blur-md">
+            <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">せりな<span class="ml-1.5 font-sans text-[11px] text-muted">19</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">11:00 – 15:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/ZYVFUKzH/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/ZYVFUKzH/avatar_6985.webp" alt="みみ" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+          <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-card-solid/90 px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] text-ink backdrop-blur-md">
+            <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">みみ<span class="ml-1.5 font-sans text-[11px] text-muted">23</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">11:00 – 18:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/jQ6odM9T/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/jQ6odM9T/avatar_0427.webp" alt="ひめか" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+          <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-card-solid/90 px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] text-ink backdrop-blur-md">
+            <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">ひめか<span class="ml-1.5 font-sans text-[11px] text-muted">23</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">12:00 – 17:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/k92xUGIo/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/k92xUGIo/avatar_4dcb.webp" alt="あき" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+          <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-card-solid/90 px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] text-ink backdrop-blur-md">
+            <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">あき<span class="ml-1.5 font-sans text-[11px] text-muted">25</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">13:00 – 17:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/HTH3lvlu/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/HTH3lvlu/avatar_dca2.webp" alt="るな" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">るな<span class="ml-1.5 font-sans text-[11px] text-muted">20</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">17:00 – 22:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/BQBPwHuy/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/BQBPwHuy/avatar_3224.webp" alt="りず" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">りず<span class="ml-1.5 font-sans text-[11px] text-muted">22</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">19:00 – 27:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/gLgwDJX3/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/gLgwDJX3/avatar_2279.webp" alt="しの" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">しの<span class="ml-1.5 font-sans text-[11px] text-muted">24</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">19:00 – 25:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/cpc9jlLg/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/cpc9jlLg/avatar_c5a6.webp" alt="うゆ" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">うゆ<span class="ml-1.5 font-sans text-[11px] text-muted">24</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">20:00 – 28:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/grbRJX3Z/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/grbRJX3Z/avatar_b231.webp" alt="すい" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">すい<span class="ml-1.5 font-sans text-[11px] text-muted">20</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">20:00 – 27:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/9HY0Rd4I/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/9HY0Rd4I/avatar_63d7.webp" alt="るね" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">るね<span class="ml-1.5 font-sans text-[11px] text-muted">21</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">20:00 – 28:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/SxGeKUWQ/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/SxGeKUWQ/avatar_2280.webp" alt="みあ" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">みあ<span class="ml-1.5 font-sans text-[11px] text-muted">24</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">21:00 – 26:00</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/LkvwhKCo/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/LkvwhKCo/avatar_9f60.webp" alt="ゆきな" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">ゆきな<span class="ml-1.5 font-sans text-[11px] text-muted">22</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">21:00 – 26:30</p>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/dtdA6gPx/" class="px-zoom group block w-[46%] shrink-0 snap-start sm:w-auto">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-card bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/dtdA6gPx/avatar_3676.webp" alt="あまね" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+          
+          
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+          <p class="truncate font-display text-[16px] font-medium tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-acc">あまね<span class="ml-1.5 font-sans text-[11px] text-muted">21</span></p>
+        </div>
+        <p class="mt-2.5 font-latin text-[13px] font-medium tracking-[0.08em] text-acc">22:00 – 28:00</p>
+      </a>
+      
+    </div>
+    
+  </div>
+  
+</section>
+
+
+
+
+<section id="now" class="mx-auto max-w-6xl px-4 pt-12">
+  <div class="mb-5 flex items-end justify-between">
+    <div>
+      <p class="sec-eyebrow font-latin text-[11px] tracking-[0.4em] text-acc">LIVE</p>
+      <h2 class="mt-1.5 font-display text-[22px] font-semibold tracking-[0.1em] text-ink lg:text-[26px]">今すぐ案内</h2>
+    </div>
+    <a href="/mn-demo/ace/schedule/" class="text-[11px] tracking-[0.15em] text-muted transition hover:text-acc">出勤表を見る →</a>
+  </div>
+
+  <div class="hscroll hscroll-center reveal">
+    
+    
+    <a href="/mn-demo/ace/therapists/gLgVNJX3/"
+       class="w-44 overflow-hidden rounded-card border border-line bg-card-solid">
+      <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+        
+        <img src="https://media.men-esthe.co.jp/therapists/gLgVNJX3/avatar_50ee.webp" alt="しいな" loading="lazy"
+             class="h-full w-full object-cover">
+        
+        <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+          <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+        </span>
+        
+      </div>
+      <div class="p-3">
+        <p class="font-display text-[14px] tracking-[0.12em] text-ink">しいな <span class="text-[10px] text-muted">(23)</span></p>
+        <p class="mt-1 text-[11px] tabular-nums text-muted">11:00〜18:00</p>
+        
+        <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+          <div class="h-full rounded-full bg-acc" style="width: 55%"></div>
+        </div>
+        
+      </div>
+    </a>
+    
+    
+    
+    <a href="/mn-demo/ace/therapists/St9XUWQz/"
+       class="w-44 overflow-hidden rounded-card border border-line bg-card-solid">
+      <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+        
+        <img src="https://media.men-esthe.co.jp/therapists/St9XUWQz/avatar_0df9.webp" alt="せりな" loading="lazy"
+             class="h-full w-full object-cover">
+        
+        <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+          <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+        </span>
+        
+      </div>
+      <div class="p-3">
+        <p class="font-display text-[14px] tracking-[0.12em] text-ink">せりな <span class="text-[10px] text-muted">(19)</span></p>
+        <p class="mt-1 text-[11px] tabular-nums text-muted">11:00〜15:00</p>
+        
+        <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+          <div class="h-full rounded-full bg-acc" style="width: 96%"></div>
+        </div>
+        
+      </div>
+    </a>
+    
+    
+    
+    <a href="/mn-demo/ace/therapists/ZYVFUKzH/"
+       class="w-44 overflow-hidden rounded-card border border-line bg-card-solid">
+      <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+        
+        <img src="https://media.men-esthe.co.jp/therapists/ZYVFUKzH/avatar_6985.webp" alt="みみ" loading="lazy"
+             class="h-full w-full object-cover">
+        
+        <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+          <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+        </span>
+        
+      </div>
+      <div class="p-3">
+        <p class="font-display text-[14px] tracking-[0.12em] text-ink">みみ <span class="text-[10px] text-muted">(23)</span></p>
+        <p class="mt-1 text-[11px] tabular-nums text-muted">11:00〜18:00</p>
+        
+        <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+          <div class="h-full rounded-full bg-acc" style="width: 55%"></div>
+        </div>
+        
+      </div>
+    </a>
+    
+    
+    
+    <a href="/mn-demo/ace/therapists/jQ6odM9T/"
+       class="w-44 overflow-hidden rounded-card border border-line bg-card-solid">
+      <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+        
+        <img src="https://media.men-esthe.co.jp/therapists/jQ6odM9T/avatar_0427.webp" alt="ひめか" loading="lazy"
+             class="h-full w-full object-cover">
+        
+        <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+          <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+        </span>
+        
+      </div>
+      <div class="p-3">
+        <p class="font-display text-[14px] tracking-[0.12em] text-ink">ひめか <span class="text-[10px] text-muted">(23)</span></p>
+        <p class="mt-1 text-[11px] tabular-nums text-muted">12:00〜17:00</p>
+        
+        <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+          <div class="h-full rounded-full bg-acc" style="width: 57%"></div>
+        </div>
+        
+      </div>
+    </a>
+    
+    
+    
+    <a href="/mn-demo/ace/therapists/k92xUGIo/"
+       class="w-44 overflow-hidden rounded-card border border-line bg-card-solid">
+      <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+        
+        <img src="https://media.men-esthe.co.jp/therapists/k92xUGIo/avatar_4dcb.webp" alt="あき" loading="lazy"
+             class="h-full w-full object-cover">
+        
+        <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+          <span class="live-dot relative inline-flex size-1.5 rounded-full bg-ok text-ok"></span>出勤中
+        </span>
+        
+      </div>
+      <div class="p-3">
+        <p class="font-display text-[14px] tracking-[0.12em] text-ink">あき <span class="text-[10px] text-muted">(25)</span></p>
+        <p class="mt-1 text-[11px] tabular-nums text-muted">13:00〜17:00</p>
+        
+        <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+          <div class="h-full rounded-full bg-acc" style="width: 46%"></div>
+        </div>
+        
+      </div>
+    </a>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </div>
+</section>
+
+
+
+
+
+<section class="mx-auto max-w-6xl px-6 pt-28 lg:pt-36">
+  
+<div class="reveal mb-10 lg:mb-14 text-center">
+  <div>
+    <p class="px-eyebrow font-latin text-[11px] font-semibold tracking-[0.32em] text-acc">PICKUP</p>
+    <h2 class="mt-4 font-display text-[26px] font-medium leading-snug tracking-[0.12em] text-ink lg:text-[36px]">当店のおすすめ</h2>
+  </div>
+  
+  <a href="/mn-demo/ace/therapists/" class="group mt-6 inline-flex items-center gap-3 rounded-full border border-line px-5 py-2.5 text-[12px] tracking-[0.16em] text-ink transition-colors duration-300 hover:border-acc hover:text-acc">
+    セラピスト一覧
+    <svg class="size-3.5 transition-transform duration-500 ease-[var(--ease-px)] group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+  </a>
+  
+</div>
+
+  <div class="grid gap-12 sm:grid-cols-3 sm:items-start sm:gap-6 lg:gap-12">
+    
+    <a href="/mn-demo/ace/therapists/JhJ7Dtak/"
+       class="reveal px-zoom group block text-center sm:order-2">
+      <div class="relative mx-auto aspect-[3/4] max-w-[320px] overflow-hidden rounded-card bg-page2">
+        
+        <img src="https://media.men-esthe.co.jp/therapists/JhJ7Dtak/avatar_38f8.webp" alt="あむ" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+        
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-card-solid/90 px-3 py-1 font-latin text-[10px] font-semibold tracking-[0.25em] text-acc backdrop-blur-md">VIP</span>
+      </div>
+      <p class="mt-6 font-display text-[19px] font-medium tracking-[0.14em] text-ink transition-colors duration-300 group-hover:text-acc">あむ<span class="ml-2 font-sans text-[12px] text-muted">20</span></p>
+      
+      <p class="mt-1.5 text-[12px] tracking-[0.08em] text-faint">T160 ・ E</p>
+      
+    </a>
+    
+    <a href="/mn-demo/ace/therapists/zaJ1P7g6/"
+       class="reveal px-zoom group block text-center sm:order-1 sm:mt-20">
+      <div class="relative mx-auto aspect-[3/4] max-w-[320px] overflow-hidden rounded-card bg-page2">
+        
+        <img src="https://media.men-esthe.co.jp/therapists/zaJ1P7g6/avatar_c34b.webp" alt="さな" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+        
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-card-solid/90 px-3 py-1 font-latin text-[10px] font-semibold tracking-[0.25em] text-acc backdrop-blur-md">VIP</span>
+      </div>
+      <p class="mt-6 font-display text-[19px] font-medium tracking-[0.14em] text-ink transition-colors duration-300 group-hover:text-acc">さな<span class="ml-2 font-sans text-[12px] text-muted">23</span></p>
+      
+      <p class="mt-1.5 text-[12px] tracking-[0.08em] text-faint">T160 ・ D</p>
+      
+    </a>
+    
+    <a href="/mn-demo/ace/therapists/wizi79sT/"
+       class="reveal px-zoom group block text-center sm:order-3 sm:mt-20">
+      <div class="relative mx-auto aspect-[3/4] max-w-[320px] overflow-hidden rounded-card bg-page2">
+        
+        <img src="https://media.men-esthe.co.jp/therapists/wizi79sT/avatar_04a9.webp" alt="まゆ" loading="lazy" class="h-full w-full origin-top object-cover object-top">
+        
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-card-solid/90 px-3 py-1 font-latin text-[10px] font-semibold tracking-[0.25em] text-acc backdrop-blur-md">VIP</span>
+      </div>
+      <p class="mt-6 font-display text-[19px] font-medium tracking-[0.14em] text-ink transition-colors duration-300 group-hover:text-acc">まゆ<span class="ml-2 font-sans text-[12px] text-muted">24</span></p>
+      
+      <p class="mt-1.5 text-[12px] tracking-[0.08em] text-faint">T166 ・ D</p>
+      
+    </a>
+    
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="luxe-gacha" type="application/json">{"valid_days": 3, "prizes": [{"label": "3000\u5186OFF\uff01", "note": "\u4ed6\u306e\u7279\u5178\u3068\u306e\u4f75\u7528\u306f\u51fa\u6765\u307e\u305b\u3093"}, {"label": "1,000\u5186OFF\uff01", "note": "\u4ed6\u306e\u7279\u5178\u3068\u306e\u4f75\u7528\u306f\u51fa\u6765\u307e\u305b\u3093"}, {"label": "500\u5186OFF\uff01", "note": "\u4ed6\u306e\u7279\u5178\u3068\u306e\u4f75\u7528\u306f\u51fa\u6765\u307e\u305b\u3093"}]}</script>
+<section id="gacha" class="mx-auto max-w-3xl px-4 pt-10" x-data="luxeGacha()">
+  <div class="reveal relative overflow-hidden rounded-card border border-line bg-page2 p-6 text-center sm:p-8">
+    <p class="sec-eyebrow font-latin text-[11px] tracking-[0.4em] text-acc">GACHA</p>
+    <h2 class="mt-1.5 font-display text-[22px] font-semibold tracking-[0.1em] text-ink lg:text-[26px]">来店ガチャ</h2>
+    <p class="mt-2 text-[12px] text-muted">1日1回、ご来店で使える特典が当たります。当たった画面はご来店時にお見せください</p>
+
+    
+    <div class="relative mx-auto mt-6 flex h-40 w-40 items-center justify-center">
+      <div class="absolute inset-0 rounded-full border-2 border-line bg-[radial-gradient(circle_at_35%_30%,color-mix(in_oklab,var(--color-acc)_25%,transparent),transparent_60%)]"></div>
+      <div class="gacha-capsule relative size-20 rounded-full shadow-xl" :class="spinning && 'gacha-shake'">
+        <span class="absolute inset-x-0 top-0 h-1/2 rounded-t-full bg-acc"></span>
+        <span class="absolute inset-x-0 bottom-0 h-1/2 rounded-b-full bg-card-solid border border-line"></span>
+      </div>
+    </div>
+
+    <template x-if="!result">
+      <div class="mt-5">
+        <button type="button" @click="draw()" :disabled="spinning"
+                class="rounded-full bg-acc px-8 py-3 text-[13px] font-bold tracking-[0.1em] text-cta-ink shadow-lg transition hover:opacity-90 disabled:opacity-60"
+                x-text="spinning ? '抽選中…' : 'ガチャを回す'"></button>
+        <p x-show="error" x-cloak class="mt-3 text-[11px] text-warn" x-text="error"></p>
+        <p class="mt-4 text-[10.5px] text-faint">景品: 3000円OFF！ ／ 1,000円OFF！ ／ 500円OFF！</p>
+      </div>
+    </template>
+
+    <template x-if="result">
+      <div class="mt-5 rounded-card border border-acc/50 bg-card p-5">
+        <p class="font-latin text-[10px] tracking-[0.4em] text-acc">YOU GOT</p>
+        <p class="mt-1 font-display text-2xl tracking-[0.1em] text-ink" x-text="result.label"></p>
+        <p x-show="result.note" class="mt-1 text-[11.5px] text-muted" x-text="result.note"></p>
+        <dl class="mt-4 grid grid-cols-2 gap-2 text-[11px]">
+          <div class="rounded-lg border border-line p-2"><dt class="text-faint">確認コード</dt><dd class="font-latin text-[16px] tracking-[0.2em] text-ink" x-text="result.code"></dd></div>
+          <div class="rounded-lg border border-line p-2"><dt class="text-faint">有効期限</dt><dd class="text-ink" x-text="result.expires_on"></dd></div>
+        </dl>
+        <p class="mt-3 text-[10.5px] text-faint">ご来店時にこの画面をスタッフにお見せください（この端末にだけ保存されています）</p>
+        <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="mt-4 inline-block rounded-full bg-acc px-7 py-2.5 text-[12px] font-bold tracking-[0.1em] text-cta-ink">この特典でWEB予約する</a>
+        <p x-show="!todayDrawn" class="mt-3 text-[10.5px] text-muted">本日はまだ回せます <button type="button" @click="result = null" class="text-acc underline underline-offset-2">もう一度</button></p>
+      </div>
+    </template>
+  </div>
+
+  <script>
+    function luxeGacha() {
+      var KEY = 'luxe.gacha';
+      function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) { return null; } }
+      // サーバの drawn_on（店舗ローカル = JST）と同じ日付で比べる（端末のタイムゾーンに依存させない）
+      function today() { return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }); }
+      var saved = load();
+      return {
+        result: saved, spinning: false, error: '',
+        get todayDrawn() { return !!(this.result && this.result.drawn_on === today()); },
+        draw: async function () {
+          var self = this;
+          if (this.todayDrawn) return;
+          this.spinning = true; this.error = '';
+          try {
+            var P = [['3000円OFF！',1],['1,000円OFF！',10],['500円OFF！',89]], r = Math.random()*100, pick = P[2];
+            for (var i = 0, acc = 0; i < P.length; i++) { acc += P[i][1]; if (r < acc) { pick = P[i]; break; } }
+            var ex = new Date(Date.now() + 3*864e5).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+            var data = { label: pick[0], note: '他の特典との併用は出来ません', code: 'DEMO' + Math.random().toString(36).slice(2,6).toUpperCase(), expires_on: ex, drawn_on: '0000-00-00' };
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            setTimeout(function () {
+              self.result = data; self.spinning = false;
+              try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (_) {}
+            }, reduce ? 0 : 1400);
+          } catch (e) { this.error = e.message; this.spinning = false; }
+        },
+      };
+    }
+  </script>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="mx-auto max-w-3xl px-4 pt-12">
+  <div class="mb-5 flex items-end justify-between">
+    <div>
+      <p class="sec-eyebrow font-latin text-[11px] tracking-[0.4em] text-acc">REVIEWS</p>
+      <h2 class="mt-1.5 font-display text-[22px] font-semibold tracking-[0.1em] text-ink lg:text-[26px]">推しコメ</h2>
+    </div>
+    <span class="text-[10px] tracking-[0.1em] text-faint">メンエスなうの推しコメと同期</span>
+  </div>
+
+  <div class="reveal rounded-card border border-line bg-card p-6 text-center">
+    
+    <p class="font-display text-lg leading-relaxed tracking-[0.06em] text-ink"><span class="inline-block">最初の<span class="text-acc">推しコメ</span>を</span><span class="inline-block">お待ちしています</span></p>
+    <p class="mt-2 text-[11px] text-faint">担当のセラピストへのひと言をお寄せください</p>
+    
+
+    <a href="#" class="mt-7 inline-block rounded-full bg-acc px-7 py-3 text-[13px] font-bold tracking-[0.1em] text-cta-ink shadow-lg transition hover:opacity-90">推しコメを書く</a>
+    <p class="mt-2 text-[10px] text-faint">審査後にこのサイトとメンエスなうに掲載されます</p>
+  </div>
+</section>
+
+
+
+
+
+<section class="mx-auto max-w-6xl px-6 pt-28 lg:pt-36">
+  <div class="lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      
+<div class="reveal mb-10 lg:mb-14 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+  <div>
+    <p class="px-eyebrow font-latin text-[11px] font-semibold tracking-[0.32em] text-acc">SYSTEM</p>
+    <h2 class="mt-4 font-display text-[26px] font-medium leading-snug tracking-[0.12em] text-ink lg:text-[36px]">料金</h2>
+  </div>
+  
+  <a href="/mn-demo/ace/pricing/" class="group flex shrink-0 items-center gap-3 rounded-full border border-line px-5 py-2.5 text-[12px] tracking-[0.16em] text-ink transition-colors duration-300 hover:border-acc hover:text-acc">
+    料金の詳細
+    <svg class="size-3.5 transition-transform duration-500 ease-[var(--ease-px)] group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+  </a>
+  
+</div>
+
+    </div>
+    <ul class="reveal rounded-card bg-card-solid px-6 py-2 shadow-[0_24px_48px_-32px_rgba(35,38,28,0.35)] sm:px-10">
+      
+      
+      <li class="border-b border-line py-6 last:border-b-0">
+        <div class="flex items-baseline gap-4">
+          <p class="text-[14px] tracking-[0.08em] text-ink">極上エースコース 70分</p>
+          <span class="px-leader" aria-hidden="true"></span>
+          <p class="shrink-0 font-latin text-[22px] font-light leading-none tracking-[0.01em] text-ink"><span class="mr-0.5 text-[13px]">¥</span>13,000</p>
+        </div>
+        <p class="mt-2 text-[12px] leading-relaxed text-muted">オイルで全身を丁寧に施術していきます。</p>
+      </li>
+      
+      <li class="border-b border-line py-6 last:border-b-0">
+        <div class="flex items-baseline gap-4">
+          <p class="text-[14px] tracking-[0.08em] text-ink">極上エースコース 90分</p>
+          <span class="px-leader" aria-hidden="true"></span>
+          <p class="shrink-0 font-latin text-[22px] font-light leading-none tracking-[0.01em] text-ink"><span class="mr-0.5 text-[13px]">¥</span>17,000</p>
+        </div>
+        
+      </li>
+      
+      <li class="border-b border-line py-6 last:border-b-0">
+        <div class="flex items-baseline gap-4">
+          <p class="text-[14px] tracking-[0.08em] text-ink">極上エースコース 120分</p>
+          <span class="px-leader" aria-hidden="true"></span>
+          <p class="shrink-0 font-latin text-[22px] font-light leading-none tracking-[0.01em] text-ink"><span class="mr-0.5 text-[13px]">¥</span>23,000</p>
+        </div>
+        
+      </li>
+      
+    </ul>
+    
+    
+  </div>
+</section>
+
+
+
+
+<section class="mt-28 bg-page2 py-24 lg:mt-36 lg:py-32">
+  <div class="mx-auto px-6 max-w-3xl text-center">
+    <div class="reveal">
+      <p class="px-eyebrow font-latin text-[11px] font-semibold tracking-[0.32em] text-acc">Private Room</p>
+      <h2 class="mt-5 font-display text-[24px] font-medium leading-[1.7] tracking-[0.12em] text-ink lg:text-[34px]">恋人の部屋を訪れたような、やすらぎを。</h2>
+      <p class="mt-8 whitespace-pre-line text-[14px] leading-[2.1] tracking-[0.04em] text-muted lg:text-[15px]">博多駅前のキレイなワンルームで、厳選されたセラピストがおもてなしいたします。
+
+まるで恋人の部屋に遊びに来たような、くつろいだ雰囲気の中で、日頃の疲れをゆっくりほどいていただけます。
+
+コースは70分・90分・120分の3種類。衣装チェンジなどのオプションもご用意しています。
+
+当店はリラクゼーションサロンです。性的なサービスは一切行っておりません。</p>
+    </div>
+    
+  </div>
+  
+</section>
+
+
+
+
+<section class="mx-auto max-w-6xl px-6 pt-28 lg:pt-36">
+  
+<div class="reveal mb-10 lg:mb-14 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+  <div>
+    <p class="px-eyebrow font-latin text-[11px] font-semibold tracking-[0.32em] text-acc">ACCESS</p>
+    <h2 class="mt-4 font-display text-[26px] font-medium leading-snug tracking-[0.12em] text-ink lg:text-[36px]">アクセス</h2>
+  </div>
+  
+  <a href="/mn-demo/ace/access/" class="group flex shrink-0 items-center gap-3 rounded-full border border-line px-5 py-2.5 text-[12px] tracking-[0.16em] text-ink transition-colors duration-300 hover:border-acc hover:text-acc">
+    詳しく見る
+    <svg class="size-3.5 transition-transform duration-500 ease-[var(--ease-px)] group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+  </a>
+  
+</div>
+
+  <ul class="reveal grid gap-4 sm:grid-cols-2">
+    
+    <li class="flex items-start gap-5 rounded-card bg-page2 px-6 py-6">
+      <span class="mt-1 font-latin text-[12px] font-semibold tracking-[0.16em] text-acc">01</span>
       <div>
-        <div class="eyebrow">HAKATA MEN'S ESTHE</div>
-        <h1>心ほどける、<br>特別なひととき。</h1>
-        <p>恋人の部屋を訪れたような、やすらぎを。博多駅前のキレイなワンルームで、厳選されたセラピストがおもてなしします。</p>
-        <div class="cta">
-          <a class="btn btn-acc" href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener">WEB予約はこちら</a>
-          <a class="btn btn-line" href="tel:09038558642">090-3855-8642</a>
-        </div>
-        <div class="meta"><span>営業 11:00〜翌5:00</span><span>受付 11:00〜翌4:00</span><span>博多駅前</span></div>
+        <p class="font-display text-[17px] font-medium tracking-[0.1em] text-ink">博多ルーム</p>
+        
+        <p class="mt-2 text-[12.5px] leading-relaxed tracking-[0.05em] text-muted">
+          博多
+        </p>
+        
       </div>
-      <div class="visual"><img src="hero.jpg" alt="ACE 博多メンズエステ 心ほどける、特別なひととき。" width="1086" height="1448"></div>
-    </div>
-  </section>
+    </li>
+    
+  </ul>
+  
+</section>
 
-  <section class="block" id="schedule">
-    <div class="wrap">
-      <div class="head"><div class="en">TODAY'S SCHEDULE</div><h2>本日の出勤</h2><p>「今すぐ可」「最短ご案内」をリアルタイムで表示します</p></div>
-      <div class="widget">
-        <script src="https://men-esthe.co.jp/static/js/widget-embed.js?v=35" data-store="h5eH74jG" data-type="attendance" data-theme="light"></script>
-      </div>
-    </div>
-  </section>
 
-  <section class="block alt" id="pickup">
-    <div class="wrap">
-      <div class="head"><div class="en">PICK UP</div><h2>当店のおすすめ</h2></div>
-      <div class="widget wide">
-        <script src="https://men-esthe.co.jp/static/js/widget-embed.js?v=35" data-store="h5eH74jG" data-type="featured" data-theme="light"></script>
-      </div>
-    </div>
-  </section>
 
-  <section class="block" id="timeline">
-    <div class="wrap">
-      <div class="head"><div class="en">TIMELINE</div><h2>タイムライン</h2><p>セラピストの投稿が自動で流れます。各投稿からWEB予約へ</p></div>
-      <div class="widget">
-        <script src="https://men-esthe.co.jp/static/js/widget-embed.js?v=35" data-store="h5eH74jG" data-type="timeline" data-theme="light"></script>
+<section class="mx-auto max-w-6xl px-6 pt-28 lg:pt-36" aria-labelledby="px-promise-title">
+  <h2 id="px-promise-title" class="sr-only">ACE の 3 つの約束</h2>
+  <ol class="grid gap-20 lg:gap-32">
+    <li class="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+      <div class="reveal px-zoom mx-auto w-full max-w-[420px] overflow-hidden rounded-card lg:max-w-none">
+        <img src="https://men-esthe.co.jp/static/img/sites/paxs/promise-access.webp" alt="" aria-hidden="true" loading="lazy" class="aspect-[4/5] w-full object-cover">
       </div>
-    </div>
-  </section>
+      <div class="reveal">
+        <p class="flex items-baseline gap-4"><span class="font-latin text-[44px] font-light leading-none text-acc lg:text-[64px]">01</span><span class="font-latin text-[11px] font-semibold tracking-[0.3em] text-muted">ACCESS</span></p>
+        <h3 class="mt-6 font-display text-[24px] font-medium leading-[1.6] tracking-[0.12em] text-ink lg:text-[32px]">博多駅前の、ワンルーム。</h3>
+        <p class="mt-5 max-w-md text-[14px] leading-[2.1] tracking-[0.04em] text-muted">博多駅前のキレイなワンルームでお待ちしています。</p>
+      </div>
+    </li>
+    <li class="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+      <div class="reveal order-2 lg:order-1">
+        <p class="flex items-baseline gap-4"><span class="font-latin text-[44px] font-light leading-none text-acc lg:text-[64px]">02</span><span class="font-latin text-[11px] font-semibold tracking-[0.3em] text-muted">PRIVATE</span></p>
+        <h3 class="mt-6 font-display text-[24px] font-medium leading-[1.6] tracking-[0.12em] text-ink lg:text-[32px]">プライベートな空間。</h3>
+        <p class="mt-5 max-w-md text-[14px] leading-[2.1] tracking-[0.04em] text-muted">恋人の部屋を訪れたような空間で、日頃の疲れをゆっくりとほどいてください。</p>
+      </div>
+      <div class="reveal px-zoom order-1 overflow-hidden rounded-card lg:order-2">
+        <img src="https://men-esthe.co.jp/static/img/sites/paxs/promise-private.webp" alt="" aria-hidden="true" loading="lazy" class="aspect-[3/2] w-full object-cover">
+      </div>
+    </li>
+    <li class="grid items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-20 lg:pl-[8%]">
+      <div class="reveal px-zoom mx-auto w-full max-w-[360px] overflow-hidden rounded-card lg:max-w-none">
+        <img src="https://men-esthe.co.jp/static/img/sites/paxs/promise-care.webp" alt="" aria-hidden="true" loading="lazy" class="aspect-[4/5] w-full object-cover">
+      </div>
+      <div class="reveal">
+        <p class="flex items-baseline gap-4"><span class="font-latin text-[44px] font-light leading-none text-acc lg:text-[64px]">03</span><span class="font-latin text-[11px] font-semibold tracking-[0.3em] text-muted">THERAPIST</span></p>
+        <h3 class="mt-6 font-display text-[24px] font-medium leading-[1.6] tracking-[0.12em] text-ink lg:text-[32px]">この人に、任せたい。</h3>
+        <p class="mt-5 max-w-md text-[14px] leading-[2.1] tracking-[0.04em] text-muted">厳選されたセラピストによる、行き届いたおもてなしを。</p>
+      </div>
+    </li>
+  </ol>
+</section>
 
-  <section class="block alt" id="oshikome">
-    <div class="wrap">
-      <div class="head"><div class="en">OSHIKOME</div><h2>推しコメ</h2><p>お客様から届いた応援コメントを表示します</p></div>
-      <div class="widget">
-        <script src="https://men-esthe.co.jp/static/js/widget-embed.js?v=35" data-store="h5eH74jG" data-type="oshikome" data-theme="light"></script>
-      </div>
-    </div>
-  </section>
 
-  <section class="block" id="price">
-    <div class="wrap">
-      <div class="head"><div class="en">PRICE</div><h2>料金</h2></div>
-      <div class="price">
-        <div class="row"><b>極上エースコース 70分</b><span class="yen">¥13,000</span></div>
-        <div class="row"><b>極上エースコース 90分</b><span class="yen">¥17,000</span></div>
-        <div class="row"><b>極上エースコース 120分</b><span class="yen">¥23,000</span></div>
-      </div>
-      <div class="sub">OPTION</div>
-      <div class="price">
-        <div class="row"><b>指名料</b><span class="yen">¥1,000</span></div>
-        <div class="row"><b>本指名</b><span class="yen">¥2,000</span></div>
-        <div class="row"><b>衣装チェンジ</b><span class="yen">¥2,000</span></div>
-        <div class="row"><b>延長 30分</b><span class="yen">¥6,000</span></div>
-        <div class="row"><b>延長 60分</b><span class="yen">¥12,000</span></div>
-        <div class="row"><b>延長 90分</b><span class="yen">¥18,000</span></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="block alt" id="access">
-    <div class="wrap">
-      <div class="head"><div class="en">ACCESS</div><h2>アクセス</h2></div>
-      <div class="access">
-        <div class="card">
-          <dl>
-            <dt>ルーム</dt><dd>博多ルーム</dd>
-            <dt>エリア</dt><dd>福岡県福岡市博多区博多駅前</dd>
-            <dt>営業時間</dt><dd>11:00〜翌5:00（受付 11:00〜翌4:00）</dd>
-            <dt>お電話</dt><dd><a href="tel:09038558642">090-3855-8642</a></dd>
-          </dl>
-        </div>
-        <div class="card">
-          <dl>
-            <dt>ご予約</dt><dd>WEB予約は24時間受付。ご希望の時間帯を送るだけで、店舗からご案内いたします。</dd>
-            <dt>ご案内</dt><dd>ルームの詳しい場所は、ご予約確定後にご案内いたします。</dd>
-          </dl>
-          <div style="margin-top:18px"><a class="btn btn-acc" href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener">WEB予約はこちら</a></div>
-        </div>
-      </div>
+<section class="mt-28 lg:relative lg:isolate lg:mt-36 lg:flex lg:min-h-[36vw] lg:flex-col lg:justify-center lg:overflow-hidden">
+  <img src="https://men-esthe.co.jp/static/img/sites/paxs/closing.webp" alt="" aria-hidden="true" loading="lazy"
+       class="aspect-[3/2] w-full object-cover object-right lg:absolute lg:object-right-top lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full">
+  <p class="px-6 pt-2 text-right text-[10px] tracking-[0.12em] text-faint lg:absolute lg:bottom-5 lg:right-6 lg:rounded-full lg:bg-page/80 lg:px-2.5 lg:py-0.5 lg:text-ink">※画像はイメージです</p>
+  <div class="reveal mx-auto max-w-6xl px-6 py-16 lg:w-full lg:py-40">
+    <p class="px-eyebrow font-latin text-[11px] font-semibold tracking-[0.32em] text-acc">RESERVATION</p>
+    <p class="mt-6 font-display text-[28px] font-medium leading-[1.6] tracking-[0.12em] text-ink lg:text-[44px]">今日の疲れは、<br>今日のうちに。</p>
+    
+    <div class="mt-10 flex max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap">
+      <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="px-btn px-btn-olive rounded-full bg-acc px-10 py-4 text-center text-[14px] font-semibold tracking-[0.18em] text-cta-ink hover:bg-acc2">WEB予約する</a>
+      <a href="tel:090-3855-8642" class="px-btn rounded-full border border-ink/20 bg-page/60 px-8 py-4 text-center text-[13px] tracking-[0.12em] text-ink hover:border-acc">電話で予約<span class="ml-3 font-latin text-[15px] tracking-[0.04em]">090-3855-8642</span></a>
+      <a href="https://line.me/ti/p/4IG9QE5IhH" rel="noopener" target="_blank" class="px-btn rounded-full border border-ink/20 bg-page/60 px-8 py-4 text-center text-[13px] tracking-[0.12em] text-ink hover:border-acc">LINE で予約</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="block" id="promise">
-    <div class="wrap">
-      <div class="head"><div class="en">PROMISE</div><h2>Ace の 3 つの約束</h2></div>
-      <div class="promise">
-        <div class="card"><div class="no">01</div><h3>清潔なワンルーム</h3><p>博多駅前のキレイなお部屋で、くつろいでお過ごしいただけます。</p></div>
-        <div class="card"><div class="no">02</div><h3>厳選のセラピスト</h3><p>厳選したセラピストが、ひとりひとり丁寧におもてなしします。</p></div>
-        <div class="card"><div class="no">03</div><h3>選べる楽しみ</h3><p>70分・90分・120分のコースに、衣装チェンジなどのオプションもご用意しています。</p></div>
-      </div>
-    </div>
-  </section>
+
+
+
+
+
+
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>博多メンズエステ Ace（エース）<br><small>福岡県福岡市博多区博多駅前 ／ 090-3855-8642</small></div>
-    <div><small>デモページ（メンエスなう 公式サイト制作）</small></div>
+<footer class="bg-page2">
+  <div class="mx-auto max-w-6xl px-6 pb-14 pt-20 lg:pt-24">
+    <div class="grid gap-14 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-10">
+      <div>
+        
+        <span class="font-latin text-3xl font-medium tracking-[0.08em] text-acc">ACE</span>
+        
+        <p class="mt-5 font-display text-sm leading-loose tracking-[0.16em] text-muted">心ほどける、特別なひととき。</p>
+        
+      </div>
+      <nav aria-label="サイト内" class="grid grid-cols-2 content-start gap-x-6 gap-y-3.5 text-[13px] tracking-[0.12em] text-muted">
+        <a href="/mn-demo/ace/schedule/" class="transition-colors duration-300 hover:text-ink">出勤表</a>
+        <a href="/mn-demo/ace/therapists/" class="transition-colors duration-300 hover:text-ink">セラピスト</a>
+        <a href="/mn-demo/ace/pricing/" class="transition-colors duration-300 hover:text-ink">料金システム</a>
+        <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="transition-colors duration-300 hover:text-ink">WEB予約</a>
+        <a href="/mn-demo/ace/access/" class="transition-colors duration-300 hover:text-ink">アクセス</a>
+        <a href="#" class="transition-colors duration-300 hover:text-ink">お知らせ</a>
+        <a href="#" class="transition-colors duration-300 hover:text-ink">ブログ</a>
+        <a href="#" class="transition-colors duration-300 hover:text-ink">タイムライン</a>
+        <a href="#" class="transition-colors duration-300 hover:text-ink">求人</a>
+        
+        
+      </nav>
+      <div class="space-y-4 text-[13px] leading-relaxed text-muted">
+        
+        <div>
+          <p class="font-latin text-[11px] font-medium tracking-[0.28em] text-faint">RESERVATION</p>
+          <a href="tel:090-3855-8642" class="mt-1 block font-latin text-2xl font-light tracking-[0.06em] text-ink transition-colors duration-300 hover:text-acc">090-3855-8642</a>
+          <p class="text-xs">受付 11:00～翌 04:00</p>
+        </div>
+        
+        <p>営業時間 11:00～翌 05:00</p>
+        
+        <p>博多ルーム</p>
+      </div>
+    </div>
+    <div class="mt-16 flex flex-col gap-2 border-t border-line pt-8 text-[11px] tracking-[0.16em] text-muted lg:flex-row lg:justify-between">
+      
+      <p>当店は非風俗のリラクゼーションサロンです。18歳未満の方のご利用はお断りしています</p>
+      
+
+<p class="">メンエスなう:
+  <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="transition-colors duration-300 hover:text-acc">Ace（エース）</a>
+   ／ 
+  <a href="https://men-esthe.co.jp/ranking/fukuoka/hakata/" target="_blank" rel="noopener" class="transition-colors duration-300 hover:text-acc">博多のメンズエステ</a>
+</p>
+
+
+      <p>&copy; Ace（エース）</p>
+    </div>
   </div>
 </footer>
 
-<div class="bar">
-  <a class="btn btn-line" style="border-color:#CFE3EA;color:#FFFFFF" href="tel:09038558642">電話</a>
-  <a class="btn btn-acc" href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener">WEB予約</a>
+
+<nav aria-label="クイックメニュー" class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 lg:hidden">
+  
+  
+  <div class="grid grid-cols-[1fr_1fr_1fr_1fr_1.5fr] items-center gap-1 rounded-2xl border border-line bg-page/85 p-1.5 shadow-[0_16px_36px_-18px_rgba(35,38,28,0.45)] backdrop-blur-xl">
+    
+    <a href="tel:09038558642" aria-label="電話 CALL（090-3855-8642 に電話をかける）" class="flex flex-col items-center py-1.5"><span class="text-[11px] tracking-[0.06em] text-ink">電話</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] text-faint">CALL</span></a>
+    
+    <a href="/mn-demo/ace/schedule/" class="flex flex-col items-center py-1.5"><span class="text-[11px] tracking-[0.06em] text-ink">出勤</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] text-faint">TODAY</span></a>
+    <a href="/mn-demo/ace/therapists/" class="flex flex-col items-center py-1.5"><span class="text-[11px] tracking-[0.06em] text-ink">在籍</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] text-faint">CAST</span></a>
+    <a href="/mn-demo/ace/pricing/" class="flex flex-col items-center py-1.5"><span class="text-[11px] tracking-[0.06em] text-ink">料金</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] text-faint">SYSTEM</span></a>
+    <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="px-btn px-btn-olive flex flex-col items-center rounded-xl bg-acc py-2 text-cta-ink"><span class="text-[12px] font-bold tracking-[0.12em]">予約する</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] opacity-75">RESERVE</span></a>
+  </div>
+</nav>
+
+
+
+
+<script>
+  window.luxeCsrf = async function () {
+    if (!/(^|; )csrftoken=/.test(document.cookie)) {
+      try { await fetch('/csrf/', { credentials: 'same-origin' }); } catch (_) {}
+    }
+    var m = document.cookie.split('; ').find(function (r) { return r.indexOf('csrftoken=') === 0; });
+    return m ? decodeURIComponent(m.split('=')[1]) : '';
+  };
+  document.addEventListener('DOMContentLoaded', function () { window.luxeCsrf(); });
+
+  window.luxePersonal = (function () {
+    var K = { views: 'luxe.views', oshi: 'luxe.oshi', booking: 'luxe.lastBooking', hide: 'luxe.personalHidden' };
+    function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (_) { return d; } }
+    function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+    return {
+      views: function () { return get(K.views, []); },
+      // 名前・画像は保存しない（表示時に roster_live で引く。退店・改名に追従するため）
+      recordView: function (t) {
+        var list = get(K.views, []).filter(function (v) { return v.puid !== t.puid; });
+        list.unshift({ puid: t.puid, ts: Date.now() });
+        set(K.views, list.slice(0, 10));
+      },
+      oshi: function () { return get(K.oshi, []); },
+      isOshi: function (puid) { return get(K.oshi, []).indexOf(puid) !== -1; },
+      toggleOshi: function (puid) {
+        var list = get(K.oshi, []); var i = list.indexOf(puid);
+        if (i === -1) list.unshift(puid); else list.splice(i, 1);
+        set(K.oshi, list.slice(0, 20)); return i === -1;
+      },
+      lastBooking: function () { return get(K.booking, null); },
+      recordBooking: function (b) { set(K.booking, Object.assign({ ts: Date.now() }, b)); },
+      hidden: function () { return get(K.hide, 0) > Date.now(); },
+      hide: function () { set(K.hide, Date.now() + 6 * 3600 * 1000); },
+    };
+  })();
+
+  // PWA: 店舗ごとの最小 SW（/sw.js）。インストール可能条件を満たすためだけで、キャッシュは持たない
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+</script>
+
+<script>
+  // .reveal のスクロール登場と、タグライン節（.px-words）の語ごとの点灯。
+  // reduced-motion では何もしない = CSS 側で最初から全文が見える
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    var blocks = document.querySelectorAll('.px-words');
+    if (!blocks.length) return;
+    blocks.forEach(function (b) { b.classList.add('is-armed'); });
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var vh = window.innerHeight;
+      blocks.forEach(function (b) {
+        var words = b.querySelectorAll('.px-word');
+        var r = b.getBoundingClientRect();
+        // 節の上端が画面の 85% に来たら点き始め、下端が 45% を過ぎたら全部点く
+        var p = (vh * 0.85 - r.top) / (r.height + vh * 0.4);
+        var lit = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+        words.forEach(function (w, i) { w.classList.toggle('is-lit', i < lit); });
+      });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  })();
+</script>
+
+<div x-data="mnA2hs({ narrowOnly: false, requireBottomNav: false, minVisits: 1, spacerVar: null })" x-show="visible" x-cloak
+     class="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 lg:inset-x-auto lg:bottom-6 lg:right-6 lg:w-80">
+  <div class="flex items-center gap-3 rounded-card border border-line bg-card-solid p-3 shadow-2xl">
+    <img src="/icon.svg" alt="" class="size-10 flex-none rounded-xl">
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-[12px] font-semibold text-ink">ACE をホーム画面に</p>
+      <p class="text-[10.5px] text-muted">アプリのように 1 タップで出勤表とWEB予約へ</p>
+    </div>
+    <button type="button" @click="accept()" class="flex-none rounded-full bg-acc px-3 py-1.5 text-[11px] font-bold text-cta-ink">追加</button>
+    <button type="button" @click="dismiss()" aria-label="閉じる" class="flex-none text-[12px] text-faint">&#10005;</button>
+  </div>
+
+  
+  <div x-show="showIosSheet" x-cloak role="dialog" aria-modal="true"
+       class="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm"
+       @click.self="closeIosSheet()" @keydown.escape.window="closeIosSheet()">
+    <div class="w-full max-w-md rounded-t-card border border-line bg-card-solid p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+      <p class="font-display text-[15px] tracking-[0.1em] text-ink">ホーム画面に追加する手順（iPhone）</p>
+      <ol class="mt-3 space-y-2 text-[12.5px] text-muted">
+        <li>1. 画面下の <b class="text-ink">共有ボタン</b>（四角と↑）をタップ</li>
+        <li>2. <b class="text-ink">「ホーム画面に追加」</b> を選ぶ</li>
+        <li>3. 右上の <b class="text-ink">追加</b> をタップ</li>
+      </ol>
+      <button type="button" @click="closeIosSheet()" class="mt-5 w-full rounded-full border border-line py-2.5 text-[12px] text-ink">閉じる</button>
+    </div>
+  </div>
 </div>
+
 
 </body>
 </html>

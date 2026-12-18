@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+
+<script>
+(function () {
+  // error は bubble しないのでキャプチャ段で拾う。以後に挿入される img も対象になる。
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG" || img.dataset.fallback) return;
+    // https://<domain>/cdn-cgi/image/<options>/<元URL> → <元URL>
+    var raw = img.src.replace(/^https:\/\/[^/]+\/cdn-cgi\/image\/[^/]+\//, "");
+    // R2 のサムネイル (issue #1772): https://<media>/thumbs/v1/w<幅>/<元のキー>.webp → https://<media>/<元のキー>
+    if (raw === img.src) raw = img.src.replace(/^(https:\/\/[^/]+\/)thumbs\/v1\/w\d+\/(.+)\.webp$/, "$1$2");
+    if (raw === img.src || raw.indexOf("https://") !== 0) return;
+    img.dataset.fallback = "1";
+    img.src = raw;
+  }, true);
+})();
+</script>
+
+<meta name="theme-color" content="#f4f0e8">
+<link rel="manifest" href="#">
+
+<script>
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    window.__mnA2hsEvent = e;
+    window.dispatchEvent(new CustomEvent('mn:a2hs-ready'));
+  });
+  window.addEventListener('appinstalled', function () {
+    // 恒久フラグにするとアンインストール後に再誘導できなくなるので期限付きで抑制する
+    try {
+      localStorage.setItem('mn-a2hs-installed-until', String(Date.now() + 180 * 24 * 60 * 60 * 1000));
+    } catch (e) {}
+  });
+</script>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ACE">
+<link rel="apple-touch-icon" href="https://media.men-esthe.co.jp/stores/h5eH74jG/logo_31aa.jpg">
+<link rel="icon" href="#" type="image/svg+xml">
+
+<title>出勤表｜博多メンズエステ ACE（エース）</title>
+
+<meta name="description" content="心ほどける、特別なひととき。">
+<link rel="canonical" href="https://ace.demo.localhost/schedule/">
+<meta property="og:title" content="出勤表｜博多メンズエステ ACE（エース）">
+<meta property="og:description" content="心ほどける、特別なひととき。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ace.demo.localhost/schedule/">
+<meta property="og:image" content="https://media.men-esthe.co.jp/stores/h5eH74jG/cover_4bfc.webp">
+<meta property="og:site_name" content="博多メンズエステ ACE（エース）">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Zen+Old+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://men-esthe.co.jp/static/css/sites/paxs.css">
+
+<script defer src="https://men-esthe.co.jp/static/js/a2hsPrompt.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<style>:root{--color-page:#f2f8fa;--color-page2:#e6f1f5;--color-panel:#d8e9ef;--color-card:#16343f09;--color-card-solid:#f9fcfd;
+--color-line:#1b4a5a29;--color-soft:#1b4a5a0f;--color-acc:#1f7e98;--color-acc2:#17667c;--color-ink:#16343f;--color-muted:#4f6a74;
+--color-faint:#5a7580;--color-cta-ink:#f4fbfd;--color-night:#12303a;--color-acc-lt:#9fd6e4}</style>
+<meta name="robots" content="noindex, nofollow"></head>
+<body class="bg-page font-sans text-ink antialiased pb-24 lg:pb-0"><div style="background:#12303a;color:#e3f1f5;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.05em;font-family:sans-serif">メンエスなう 公式サイト制作のデモです（出勤・セラピスト・料金はメンエスなうの実際のデータを表示しています）</div>
+
+
+<a href="#main" class="sr-only z-50 rounded-full bg-acc px-5 py-2.5 text-[13px] font-semibold text-cta-ink focus:not-sr-only focus:fixed focus:px-5 focus:py-2.5 focus:left-4 focus:top-4">本文へスキップ</a>
+
+
+<header x-data="{ menu: false, scrolled: false }" @scroll.window.passive="scrolled = window.scrollY > 24"
+        :class="scrolled ? 'border-line bg-page/85 backdrop-blur-xl' : 'border-transparent bg-page'"
+        class="sticky top-0 z-40 border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-500 ease-[var(--ease-px)]">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 lg:h-20 lg:px-6">
+    <a href="/mn-demo/ace/" class="min-w-0">
+      
+      <span class="block truncate font-latin text-xl font-medium tracking-[0.08em] text-acc">ACE</span>
+      
+    </a>
+
+    
+    <nav aria-label="メインメニュー" class="hidden shrink-0 items-center whitespace-nowrap lg:flex">
+      <a href="/mn-demo/ace/schedule/" aria-current="page" class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">出勤表</a>
+      <a href="/mn-demo/ace/therapists/"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">セラピスト</a>
+      <a href="/mn-demo/ace/pricing/"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">料金</a>
+      <a href="/mn-demo/ace/access/"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">アクセス</a>
+      <a href="#"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">ブログ</a>
+      <a href="#"  class="px-nav-link px-3 py-2.5 text-[13px] tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink">求人</a>
+      <a href="tel:09038558642" aria-label="TEL 090-3855-8642（電話をかける）" class="ml-5 inline-flex items-baseline gap-1.5 whitespace-nowrap py-2 text-ink transition-colors duration-300 hover:text-acc"><span class="font-latin text-[10px] font-medium tracking-[0.28em] text-faint">TEL</span><span class="font-latin text-[15px] font-light tracking-[0.06em]">090-3855-8642</span></a>
+      <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="px-btn px-btn-olive ml-5 rounded-full bg-acc px-6 py-2.5 text-[13px] font-semibold tracking-[0.16em] text-cta-ink hover:bg-acc2">WEB予約</a>
+    </nav>
+    
+
+    <button type="button" @click="menu = true" aria-label="MENU（メニューを開く）" :aria-expanded="menu"
+            class="px-btn group flex h-10 shrink-0 items-center gap-3 rounded-full px-1 text-[11px] font-medium tracking-[0.28em] text-ink lg:hidden">
+      <span class="font-latin">MENU</span>
+      <span class="flex w-6 flex-col gap-[5px]" aria-hidden="true"><span class="h-px w-6 bg-current"></span><span class="h-px w-4 self-end bg-current transition-[width] duration-300 group-hover:w-6"></span></span>
+    </button>
+  </div>
+  
+  
+
+  
+  <template x-teleport="body">
+  <div x-show="menu" x-cloak class="fixed inset-0 z-50 bg-page/95 backdrop-blur-xl lg:hidden" @keydown.escape.window="menu = false"
+       role="dialog" aria-modal="true" aria-label="メニュー"
+       x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+       x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+    <div class="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <div class="flex h-16 items-center justify-between">
+        <span class="font-latin text-xl font-medium tracking-[0.08em] text-acc">ACE</span>
+        <button type="button" @click="menu = false" aria-label="CLOSE（閉じる）"
+                class="px-btn flex h-10 items-center gap-3 px-1 font-latin text-[11px] font-medium tracking-[0.28em] text-muted">
+          CLOSE
+          <span class="relative block size-5" aria-hidden="true"><span class="absolute left-0 top-1/2 h-px w-5 rotate-45 bg-current"></span><span class="absolute left-0 top-1/2 h-px w-5 -rotate-45 bg-current"></span></span>
+        </button>
+      </div>
+      
+      <nav aria-label="メニュー" class="px-stagger mt-10 flex flex-col" x-data="{ shown: false }"
+           x-effect="if (menu) { requestAnimationFrame(() => requestAnimationFrame(() => shown = true)) } else { shown = false }"
+           :class="shown && 'is-open'">
+        <a href="/mn-demo/ace/schedule/" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">出勤表</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">SCHEDULE</span></a>
+        <a href="/mn-demo/ace/therapists/" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">セラピスト</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">THERAPIST</span></a>
+        <a href="/mn-demo/ace/pricing/" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">料金システム</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">SYSTEM</span></a>
+        <a href="/mn-demo/ace/access/" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">アクセス</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">ACCESS</span></a>
+        <a href="#" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">ブログ</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">BLOG</span></a>
+        <a href="#" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">お知らせ</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">NEWS</span></a>
+        <a href="#" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">タイムライン</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">TIMELINE</span></a>
+        <a href="#" class="flex items-baseline justify-between border-b border-line py-4"><span class="font-display text-xl tracking-[0.1em]">セラピスト求人</span><span class="font-latin text-[11px] font-medium tracking-[0.24em] text-faint">RECRUIT</span></a>
+      </nav>
+      <div class="mt-auto grid gap-3 pt-10">
+        <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="px-btn px-btn-olive rounded-full bg-acc py-4 text-center text-sm font-semibold tracking-[0.18em] text-cta-ink">WEB予約</a>
+        <a href="tel:090-3855-8642" class="px-btn rounded-full border border-ink/20 py-4 text-center text-sm tracking-[0.18em] text-ink">電話で予約する</a>
+        <a href="https://line.me/ti/p/4IG9QE5IhH" rel="noopener" target="_blank" class="px-btn rounded-full border border-ink/20 py-4 text-center text-sm tracking-[0.18em] text-ink">LINE で予約する</a>
+      </div>
+    </div>
+  </div>
+  </template>
+</header>
+
+<main id="main">
+
+
+<section class="mx-auto max-w-3xl px-4 pb-2 pt-14 text-center">
+  <p class="font-latin text-[11px] tracking-[0.5em] text-acc">SCHEDULE</p>
+  <h1 class="mt-3 font-display text-2xl font-semibold tracking-[0.15em] text-ink sm:text-3xl">出勤表</h1>
+</section>
+
+<div x-data="{ day: 0 }" class="mx-auto max-w-6xl px-4 pb-16 pt-8">
+  
+  <div class="hscroll">
+    
+    <button type="button" @click="day = 0"
+            :class="day === 0 ? 'border-acc bg-acc text-cta-ink' : 'border-line bg-card text-muted'"
+            class="w-16 flex-none rounded-card border px-2 py-2.5 text-center transition">
+      <span class="block text-[13px] font-semibold tracking-[0.05em]">12/18</span>
+      <span class="mt-0.5 block text-[10px] tracking-[0.15em] text-faint">金</span>
+      
+      <span class="mt-0.5 block text-[8px] tracking-[0.15em]" :class="day === 0 ? 'text-cta-ink/80' : 'text-acc'">本日</span>
+      
+    </button>
+    
+    <button type="button" @click="day = 1"
+            :class="day === 1 ? 'border-acc bg-acc text-cta-ink' : 'border-line bg-card text-muted'"
+            class="w-16 flex-none rounded-card border px-2 py-2.5 text-center transition">
+      <span class="block text-[13px] font-semibold tracking-[0.05em]">12/19</span>
+      <span class="mt-0.5 block text-[10px] tracking-[0.15em] text-acc2">土</span>
+      
+    </button>
+    
+    <button type="button" @click="day = 2"
+            :class="day === 2 ? 'border-acc bg-acc text-cta-ink' : 'border-line bg-card text-muted'"
+            class="w-16 flex-none rounded-card border px-2 py-2.5 text-center transition">
+      <span class="block text-[13px] font-semibold tracking-[0.05em]">12/20</span>
+      <span class="mt-0.5 block text-[10px] tracking-[0.15em] text-warn">日</span>
+      
+    </button>
+    
+    <button type="button" @click="day = 3"
+            :class="day === 3 ? 'border-acc bg-acc text-cta-ink' : 'border-line bg-card text-muted'"
+            class="w-16 flex-none rounded-card border px-2 py-2.5 text-center transition">
+      <span class="block text-[13px] font-semibold tracking-[0.05em]">12/21</span>
+      <span class="mt-0.5 block text-[10px] tracking-[0.15em] text-faint">月</span>
+      
+    </button>
+    
+    <button type="button" @click="day = 4"
+            :class="day === 4 ? 'border-acc bg-acc text-cta-ink' : 'border-line bg-card text-muted'"
+            class="w-16 flex-none rounded-card border px-2 py-2.5 text-center transition">
+      <span class="block text-[13px] font-semibold tracking-[0.05em]">12/22</span>
+      <span class="mt-0.5 block text-[10px] tracking-[0.15em] text-faint">火</span>
+      
+    </button>
+    
+    <button type="button" @click="day = 5"
+            :class="day === 5 ? 'border-acc bg-acc text-cta-ink' : 'border-line bg-card text-muted'"
+            class="w-16 flex-none rounded-card border px-2 py-2.5 text-center transition">
+      <span class="block text-[13px] font-semibold tracking-[0.05em]">12/23</span>
+      <span class="mt-0.5 block text-[10px] tracking-[0.15em] text-faint">水</span>
+      
+    </button>
+    
+    <button type="button" @click="day = 6"
+            :class="day === 6 ? 'border-acc bg-acc text-cta-ink' : 'border-line bg-card text-muted'"
+            class="w-16 flex-none rounded-card border px-2 py-2.5 text-center transition">
+      <span class="block text-[13px] font-semibold tracking-[0.05em]">12/24</span>
+      <span class="mt-0.5 block text-[10px] tracking-[0.15em] text-faint">木</span>
+      
+    </button>
+    
+  </div>
+
+  
+  <section x-show="day === 0"  class="pt-8">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-display text-lg font-semibold tracking-[0.1em] text-ink">
+        12/18（金） <span class="text-[11px] font-normal text-acc">本日</span>
+      </h2>
+      <p class="text-[11px] tracking-[0.1em] text-faint">14名 出勤</p>
+    </div>
+
+    
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      
+      <a href="/mn-demo/ace/therapists/gLgVNJX3/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/gLgVNJX3/avatar_50ee.webp" alt="しいな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">
+            <span class="live-dot relative inline-flex size-1 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            しいな <span class="text-[10px] text-muted">(23)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">11:00〜18:00</p>
+          
+          
+          <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+            <div class="h-full rounded-full bg-acc" style="width: 55%"></div>
+          </div>
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/ZYVFUKzH/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/ZYVFUKzH/avatar_6985.webp" alt="みみ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">
+            <span class="live-dot relative inline-flex size-1 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            みみ <span class="text-[10px] text-muted">(23)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">11:00〜18:00</p>
+          
+          
+          <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+            <div class="h-full rounded-full bg-acc" style="width: 55%"></div>
+          </div>
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/St9XUWQz/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/St9XUWQz/avatar_0df9.webp" alt="せりな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">
+            <span class="live-dot relative inline-flex size-1 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            せりな <span class="text-[10px] text-muted">(19)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">11:00〜15:00</p>
+          
+          
+          <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+            <div class="h-full rounded-full bg-acc" style="width: 96%"></div>
+          </div>
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/jQ6odM9T/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/jQ6odM9T/avatar_0427.webp" alt="ひめか" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">
+            <span class="live-dot relative inline-flex size-1 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            ひめか <span class="text-[10px] text-muted">(23)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">12:00〜17:00</p>
+          
+          
+          <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+            <div class="h-full rounded-full bg-acc" style="width: 57%"></div>
+          </div>
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/k92xUGIo/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/k92xUGIo/avatar_4dcb.webp" alt="あき" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">
+            <span class="live-dot relative inline-flex size-1 rounded-full bg-ok text-ok"></span>出勤中
+          </span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            あき <span class="text-[10px] text-muted">(25)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">13:00〜17:00</p>
+          
+          
+          <div class="mt-2 h-1 overflow-hidden rounded-full bg-soft">
+            <div class="h-full rounded-full bg-acc" style="width: 46%"></div>
+          </div>
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/HTH3lvlu/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/HTH3lvlu/avatar_dca2.webp" alt="るな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">17:00〜出勤</span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            るな <span class="text-[10px] text-muted">(20)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">17:00〜22:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/BQBPwHuy/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/BQBPwHuy/avatar_3224.webp" alt="りず" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">19:00〜出勤</span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            りず <span class="text-[10px] text-muted">(22)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">19:00〜27:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/gLgwDJX3/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/gLgwDJX3/avatar_2279.webp" alt="しの" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">19:00〜出勤</span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            しの <span class="text-[10px] text-muted">(24)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">19:00〜25:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/9HY0Rd4I/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/9HY0Rd4I/avatar_63d7.webp" alt="るね" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">20:00〜出勤</span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            るね <span class="text-[10px] text-muted">(21)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">20:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/grbRJX3Z/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/grbRJX3Z/avatar_b231.webp" alt="すい" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">20:00〜出勤</span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            すい <span class="text-[10px] text-muted">(20)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">20:00〜27:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/cpc9jlLg/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/cpc9jlLg/avatar_c5a6.webp" alt="うゆ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">20:00〜出勤</span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            うゆ <span class="text-[10px] text-muted">(24)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">20:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/SxGeKUWQ/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/SxGeKUWQ/avatar_2280.webp" alt="みあ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">21:00〜出勤</span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            みあ <span class="text-[10px] text-muted">(24)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">21:00〜26:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/LkvwhKCo/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/LkvwhKCo/avatar_9f60.webp" alt="ゆきな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">21:00〜出勤</span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            ゆきな <span class="text-[10px] text-muted">(22)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">21:00〜26:30</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/dtdA6gPx/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/dtdA6gPx/avatar_3676.webp" alt="あまね" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+          <span class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-sm">22:00〜出勤</span>
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            あまね <span class="text-[10px] text-muted">(21)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">22:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+    </div>
+    
+  </section>
+  
+  <section x-show="day === 1" x-cloak class="pt-8">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-display text-lg font-semibold tracking-[0.1em] text-ink">
+        12/19（土）
+      </h2>
+      <p class="text-[11px] tracking-[0.1em] text-faint">13名 出勤</p>
+    </div>
+
+    
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      
+      <a href="/mn-demo/ace/therapists/St9XUWQz/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/St9XUWQz/avatar_0df9.webp" alt="せりな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            せりな <span class="text-[10px] text-muted">(19)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">11:00〜20:30</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/JhJ7Dtak/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/JhJ7Dtak/avatar_38f8.webp" alt="あむ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            あむ <span class="text-[10px] text-muted">(20)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">12:00〜20:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/Rv5Zjgrn/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/Rv5Zjgrn/avatar_bbb8.webp" alt="なぎ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            なぎ <span class="text-[10px] text-muted">(25)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">12:00〜20:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/WjWl49mF/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/WjWl49mF/avatar_3f45.webp" alt="ゆず" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            ゆず <span class="text-[10px] text-muted">(21)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">14:00〜20:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/jJjOYdM9/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/jJjOYdM9/avatar_5bd5.webp" alt="える" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            える <span class="text-[10px] text-muted">(24)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">14:00〜21:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/pMULO59h/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/pMULO59h/avatar_722b.webp" alt="りり" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            りり <span class="text-[10px] text-muted">(23)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">19:00〜26:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/grbRJX3Z/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/grbRJX3Z/avatar_b231.webp" alt="すい" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            すい <span class="text-[10px] text-muted">(20)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">20:00〜27:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/cpc9jlLg/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/cpc9jlLg/avatar_c5a6.webp" alt="うゆ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            うゆ <span class="text-[10px] text-muted">(24)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">20:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/SxGeKUWQ/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/SxGeKUWQ/avatar_2280.webp" alt="みあ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            みあ <span class="text-[10px] text-muted">(24)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">21:00〜27:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/LkvwhKCo/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/LkvwhKCo/avatar_9f60.webp" alt="ゆきな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            ゆきな <span class="text-[10px] text-muted">(22)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">21:00〜26:30</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/gLgVNJX3/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/gLgVNJX3/avatar_50ee.webp" alt="しいな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            しいな <span class="text-[10px] text-muted">(23)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">21:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/dtdA6gPx/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/dtdA6gPx/avatar_3676.webp" alt="あまね" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            あまね <span class="text-[10px] text-muted">(21)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">22:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/XWDyIkhG/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/XWDyIkhG/avatar_fc5d.webp" alt="らん" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            らん <span class="text-[10px] text-muted">(22)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">22:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+    </div>
+    
+  </section>
+  
+  <section x-show="day === 2" x-cloak class="pt-8">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-display text-lg font-semibold tracking-[0.1em] text-ink">
+        12/20（日）
+      </h2>
+      <p class="text-[11px] tracking-[0.1em] text-faint">11名 出勤</p>
+    </div>
+
+    
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      
+      <a href="/mn-demo/ace/therapists/ZYVFUKzH/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/ZYVFUKzH/avatar_6985.webp" alt="みみ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            みみ <span class="text-[10px] text-muted">(23)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">11:00〜18:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/Rv5Zjgrn/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/Rv5Zjgrn/avatar_bbb8.webp" alt="なぎ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            なぎ <span class="text-[10px] text-muted">(25)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">12:00〜20:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/JhJ7Dtak/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/JhJ7Dtak/avatar_38f8.webp" alt="あむ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            あむ <span class="text-[10px] text-muted">(20)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">12:00〜20:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/e03hEMwL/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/e03hEMwL/avatar_fe82.webp" alt="もか" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            もか <span class="text-[10px] text-muted">(26)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">13:00〜19:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/7D7LNeEe/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/7D7LNeEe/avatar_4c52.webp" alt="かりな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            かりな <span class="text-[10px] text-muted">(23)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">17:00〜25:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/cpc9jlLg/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/cpc9jlLg/avatar_c5a6.webp" alt="うゆ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            うゆ <span class="text-[10px] text-muted">(24)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">20:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/dt58igPx/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/dt58igPx/avatar_e9cd.webp" alt="くるみ" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            くるみ <span class="text-[10px] text-muted">(20)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">20:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/0yND4K3O/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/0yND4K3O/avatar_5337.webp" alt="みずき" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            みずき <span class="text-[10px] text-muted">(21)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">21:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/gLgVNJX3/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/gLgVNJX3/avatar_50ee.webp" alt="しいな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            しいな <span class="text-[10px] text-muted">(23)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">21:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/LkvwhKCo/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/LkvwhKCo/avatar_9f60.webp" alt="ゆきな" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            ゆきな <span class="text-[10px] text-muted">(22)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">21:00〜26:00</p>
+          
+          
+        </div>
+      </a>
+      
+      <a href="/mn-demo/ace/therapists/XWDyIkhG/"
+         class="overflow-hidden rounded-card border border-line bg-card-solid transition hover:border-acc ">
+        <div class="relative aspect-[3/4] overflow-hidden bg-page2">
+          
+          <img src="https://media.men-esthe.co.jp/therapists/XWDyIkhG/avatar_fc5d.webp" alt="らん" loading="lazy"
+               class="h-full w-full object-cover">
+          
+          
+        </div>
+        <div class="p-2.5">
+          <p class="truncate font-display text-[13px] tracking-[0.1em] text-ink">
+            らん <span class="text-[10px] text-muted">(22)</span>
+          </p>
+          <p class="mt-0.5 text-[10.5px] tabular-nums text-muted">22:00〜28:00</p>
+          
+          
+        </div>
+      </a>
+      
+    </div>
+    
+  </section>
+  
+  <section x-show="day === 3" x-cloak class="pt-8">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-display text-lg font-semibold tracking-[0.1em] text-ink">
+        12/21（月）
+      </h2>
+      
+    </div>
+
+    
+    <p class="rounded-card border border-line bg-card px-4 py-10 text-center text-[13px] text-muted">この日の出勤情報は準備中です。</p>
+    
+  </section>
+  
+  <section x-show="day === 4" x-cloak class="pt-8">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-display text-lg font-semibold tracking-[0.1em] text-ink">
+        12/22（火）
+      </h2>
+      
+    </div>
+
+    
+    <p class="rounded-card border border-line bg-card px-4 py-10 text-center text-[13px] text-muted">この日の出勤情報は準備中です。</p>
+    
+  </section>
+  
+  <section x-show="day === 5" x-cloak class="pt-8">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-display text-lg font-semibold tracking-[0.1em] text-ink">
+        12/23（水）
+      </h2>
+      
+    </div>
+
+    
+    <p class="rounded-card border border-line bg-card px-4 py-10 text-center text-[13px] text-muted">この日の出勤情報は準備中です。</p>
+    
+  </section>
+  
+  <section x-show="day === 6" x-cloak class="pt-8">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-display text-lg font-semibold tracking-[0.1em] text-ink">
+        12/24（木）
+      </h2>
+      
+    </div>
+
+    
+    <p class="rounded-card border border-line bg-card px-4 py-10 text-center text-[13px] text-muted">この日の出勤情報は準備中です。</p>
+    
+  </section>
+  
+</div>
+
+<section class="mx-auto max-w-3xl px-4 pb-16">
+  <div class="rounded-card border border-line bg-page2 px-6 py-8 text-center">
+    <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="inline-block rounded-full bg-acc px-8 py-3 text-[13px] font-bold tracking-[0.1em] text-cta-ink shadow-lg transition hover:opacity-90">WEB予約する</a>
+    <p class="mt-4 text-[11px] text-faint">お電話でのご予約 <a href="tel:090-3855-8642" class="text-muted underline-offset-2 hover:underline">090-3855-8642</a></p>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="bg-page2">
+  <div class="mx-auto max-w-6xl px-6 pb-14 pt-20 lg:pt-24">
+    <div class="grid gap-14 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-10">
+      <div>
+        
+        <span class="font-latin text-3xl font-medium tracking-[0.08em] text-acc">ACE</span>
+        
+        <p class="mt-5 font-display text-sm leading-loose tracking-[0.16em] text-muted">心ほどける、特別なひととき。</p>
+        
+      </div>
+      <nav aria-label="サイト内" class="grid grid-cols-2 content-start gap-x-6 gap-y-3.5 text-[13px] tracking-[0.12em] text-muted">
+        <a href="/mn-demo/ace/schedule/" class="transition-colors duration-300 hover:text-ink">出勤表</a>
+        <a href="/mn-demo/ace/therapists/" class="transition-colors duration-300 hover:text-ink">セラピスト</a>
+        <a href="/mn-demo/ace/pricing/" class="transition-colors duration-300 hover:text-ink">料金システム</a>
+        <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="transition-colors duration-300 hover:text-ink">WEB予約</a>
+        <a href="/mn-demo/ace/access/" class="transition-colors duration-300 hover:text-ink">アクセス</a>
+        <a href="#" class="transition-colors duration-300 hover:text-ink">お知らせ</a>
+        <a href="#" class="transition-colors duration-300 hover:text-ink">ブログ</a>
+        <a href="#" class="transition-colors duration-300 hover:text-ink">タイムライン</a>
+        <a href="#" class="transition-colors duration-300 hover:text-ink">求人</a>
+        
+        
+      </nav>
+      <div class="space-y-4 text-[13px] leading-relaxed text-muted">
+        
+        <div>
+          <p class="font-latin text-[11px] font-medium tracking-[0.28em] text-faint">RESERVATION</p>
+          <a href="tel:090-3855-8642" class="mt-1 block font-latin text-2xl font-light tracking-[0.06em] text-ink transition-colors duration-300 hover:text-acc">090-3855-8642</a>
+          <p class="text-xs">受付 11:00～翌 04:00</p>
+        </div>
+        
+        <p>営業時間 11:00～翌 05:00</p>
+        
+        <p>博多ルーム</p>
+      </div>
+    </div>
+    <div class="mt-16 flex flex-col gap-2 border-t border-line pt-8 text-[11px] tracking-[0.16em] text-muted lg:flex-row lg:justify-between">
+      
+      <p>当店は非風俗のリラクゼーションサロンです。18歳未満の方のご利用はお断りしています</p>
+      
+
+<p class="">メンエスなう:
+  <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="transition-colors duration-300 hover:text-acc">Ace（エース）</a>
+  
+  
+</p>
+
+
+      <p>&copy; Ace（エース）</p>
+    </div>
+  </div>
+</footer>
+
+
+<nav aria-label="クイックメニュー" class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 lg:hidden">
+  
+  
+  <div class="grid grid-cols-[1fr_1fr_1fr_1fr_1.5fr] items-center gap-1 rounded-2xl border border-line bg-page/85 p-1.5 shadow-[0_16px_36px_-18px_rgba(35,38,28,0.45)] backdrop-blur-xl">
+    
+    <a href="tel:09038558642" aria-label="電話 CALL（090-3855-8642 に電話をかける）" class="flex flex-col items-center py-1.5"><span class="text-[11px] tracking-[0.06em] text-ink">電話</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] text-faint">CALL</span></a>
+    
+    <a href="/mn-demo/ace/schedule/" class="flex flex-col items-center py-1.5"><span class="text-[11px] tracking-[0.06em] text-ink">出勤</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] text-faint">TODAY</span></a>
+    <a href="/mn-demo/ace/therapists/" class="flex flex-col items-center py-1.5"><span class="text-[11px] tracking-[0.06em] text-ink">在籍</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] text-faint">CAST</span></a>
+    <a href="/mn-demo/ace/pricing/" class="flex flex-col items-center py-1.5"><span class="text-[11px] tracking-[0.06em] text-ink">料金</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] text-faint">SYSTEM</span></a>
+    <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="px-btn px-btn-olive flex flex-col items-center rounded-xl bg-acc py-2 text-cta-ink"><span class="text-[12px] font-bold tracking-[0.12em]">予約する</span><span class="font-latin text-[9px] font-medium tracking-[0.18em] opacity-75">RESERVE</span></a>
+  </div>
+</nav>
+
+
+
+
+<script>
+  window.luxeCsrf = async function () {
+    if (!/(^|; )csrftoken=/.test(document.cookie)) {
+      try { await fetch('/csrf/', { credentials: 'same-origin' }); } catch (_) {}
+    }
+    var m = document.cookie.split('; ').find(function (r) { return r.indexOf('csrftoken=') === 0; });
+    return m ? decodeURIComponent(m.split('=')[1]) : '';
+  };
+  document.addEventListener('DOMContentLoaded', function () { window.luxeCsrf(); });
+
+  window.luxePersonal = (function () {
+    var K = { views: 'luxe.views', oshi: 'luxe.oshi', booking: 'luxe.lastBooking', hide: 'luxe.personalHidden' };
+    function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (_) { return d; } }
+    function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+    return {
+      views: function () { return get(K.views, []); },
+      // 名前・画像は保存しない（表示時に roster_live で引く。退店・改名に追従するため）
+      recordView: function (t) {
+        var list = get(K.views, []).filter(function (v) { return v.puid !== t.puid; });
+        list.unshift({ puid: t.puid, ts: Date.now() });
+        set(K.views, list.slice(0, 10));
+      },
+      oshi: function () { return get(K.oshi, []); },
+      isOshi: function (puid) { return get(K.oshi, []).indexOf(puid) !== -1; },
+      toggleOshi: function (puid) {
+        var list = get(K.oshi, []); var i = list.indexOf(puid);
+        if (i === -1) list.unshift(puid); else list.splice(i, 1);
+        set(K.oshi, list.slice(0, 20)); return i === -1;
+      },
+      lastBooking: function () { return get(K.booking, null); },
+      recordBooking: function (b) { set(K.booking, Object.assign({ ts: Date.now() }, b)); },
+      hidden: function () { return get(K.hide, 0) > Date.now(); },
+      hide: function () { set(K.hide, Date.now() + 6 * 3600 * 1000); },
+    };
+  })();
+
+  // PWA: 店舗ごとの最小 SW（/sw.js）。インストール可能条件を満たすためだけで、キャッシュは持たない
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+</script>
+
+<script>
+  // .reveal のスクロール登場と、タグライン節（.px-words）の語ごとの点灯。
+  // reduced-motion では何もしない = CSS 側で最初から全文が見える
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    var blocks = document.querySelectorAll('.px-words');
+    if (!blocks.length) return;
+    blocks.forEach(function (b) { b.classList.add('is-armed'); });
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var vh = window.innerHeight;
+      blocks.forEach(function (b) {
+        var words = b.querySelectorAll('.px-word');
+        var r = b.getBoundingClientRect();
+        // 節の上端が画面の 85% に来たら点き始め、下端が 45% を過ぎたら全部点く
+        var p = (vh * 0.85 - r.top) / (r.height + vh * 0.4);
+        var lit = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+        words.forEach(function (w, i) { w.classList.toggle('is-lit', i < lit); });
+      });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  })();
+</script>
+
+<div x-data="mnA2hs({ narrowOnly: false, requireBottomNav: false, minVisits: 1, spacerVar: null })" x-show="visible" x-cloak
+     class="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 lg:inset-x-auto lg:bottom-6 lg:right-6 lg:w-80">
+  <div class="flex items-center gap-3 rounded-card border border-line bg-card-solid p-3 shadow-2xl">
+    <img src="/icon.svg" alt="" class="size-10 flex-none rounded-xl">
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-[12px] font-semibold text-ink">ACE をホーム画面に</p>
+      <p class="text-[10.5px] text-muted">アプリのように 1 タップで出勤表とWEB予約へ</p>
+    </div>
+    <button type="button" @click="accept()" class="flex-none rounded-full bg-acc px-3 py-1.5 text-[11px] font-bold text-cta-ink">追加</button>
+    <button type="button" @click="dismiss()" aria-label="閉じる" class="flex-none text-[12px] text-faint">&#10005;</button>
+  </div>
+
+  
+  <div x-show="showIosSheet" x-cloak role="dialog" aria-modal="true"
+       class="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm"
+       @click.self="closeIosSheet()" @keydown.escape.window="closeIosSheet()">
+    <div class="w-full max-w-md rounded-t-card border border-line bg-card-solid p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+      <p class="font-display text-[15px] tracking-[0.1em] text-ink">ホーム画面に追加する手順（iPhone）</p>
+      <ol class="mt-3 space-y-2 text-[12.5px] text-muted">
+        <li>1. 画面下の <b class="text-ink">共有ボタン</b>（四角と↑）をタップ</li>
+        <li>2. <b class="text-ink">「ホーム画面に追加」</b> を選ぶ</li>
+        <li>3. 右上の <b class="text-ink">追加</b> をタップ</li>
+      </ol>
+      <button type="button" @click="closeIosSheet()" class="mt-5 w-full rounded-full border border-line py-2.5 text-[12px] text-ink">閉じる</button>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>
