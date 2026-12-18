@@ -827,77 +827,130 @@
 
 
 <script id="luxe-gacha" type="application/json">{"valid_days": 3, "prizes": [{"label": "3000\u5186OFF\uff01", "note": "\u4ed6\u306e\u7279\u5178\u3068\u306e\u4f75\u7528\u306f\u51fa\u6765\u307e\u305b\u3093"}, {"label": "1,000\u5186OFF\uff01", "note": "\u4ed6\u306e\u7279\u5178\u3068\u306e\u4f75\u7528\u306f\u51fa\u6765\u307e\u305b\u3093"}, {"label": "500\u5186OFF\uff01", "note": "\u4ed6\u306e\u7279\u5178\u3068\u306e\u4f75\u7528\u306f\u51fa\u6765\u307e\u305b\u3093"}]}</script>
-<section id="gacha" class="mx-auto max-w-3xl px-4 pt-10" x-data="luxeGacha()">
-  <div class="reveal relative overflow-hidden rounded-card border border-line bg-page2 p-6 text-center sm:p-8">
+<section id="gacha" class="mx-auto max-w-3xl px-4 pt-12">
+  <div class="mb-5">
     <p class="sec-eyebrow font-latin text-[11px] tracking-[0.4em] text-acc">GACHA</p>
     <h2 class="mt-1.5 font-display text-[22px] font-semibold tracking-[0.1em] text-ink lg:text-[26px]">来店ガチャ</h2>
-    <p class="mt-2 text-[12px] text-muted">1日1回、ご来店で使える特典が当たります。当たった画面はご来店時にお見せください</p>
-
-    
-    <div class="relative mx-auto mt-6 flex h-40 w-40 items-center justify-center">
-      <div class="absolute inset-0 rounded-full border-2 border-line bg-[radial-gradient(circle_at_35%_30%,color-mix(in_oklab,var(--color-acc)_25%,transparent),transparent_60%)]"></div>
-      <div class="gacha-capsule relative size-20 rounded-full shadow-xl" :class="spinning && 'gacha-shake'">
-        <span class="absolute inset-x-0 top-0 h-1/2 rounded-t-full bg-acc"></span>
-        <span class="absolute inset-x-0 bottom-0 h-1/2 rounded-b-full bg-card-solid border border-line"></span>
-      </div>
-    </div>
-
-    <template x-if="!result">
-      <div class="mt-5">
-        <button type="button" @click="draw()" :disabled="spinning"
-                class="rounded-full bg-acc px-8 py-3 text-[13px] font-bold tracking-[0.1em] text-cta-ink shadow-lg transition hover:opacity-90 disabled:opacity-60"
-                x-text="spinning ? '抽選中…' : 'ガチャを回す'"></button>
-        <p x-show="error" x-cloak class="mt-3 text-[11px] text-warn" x-text="error"></p>
-        <p class="mt-4 text-[10.5px] text-faint">景品: 3000円OFF！ ／ 1,000円OFF！ ／ 500円OFF！</p>
-      </div>
-    </template>
-
-    <template x-if="result">
-      <div class="mt-5 rounded-card border border-acc/50 bg-card p-5">
-        <p class="font-latin text-[10px] tracking-[0.4em] text-acc">YOU GOT</p>
-        <p class="mt-1 font-display text-2xl tracking-[0.1em] text-ink" x-text="result.label"></p>
-        <p x-show="result.note" class="mt-1 text-[11.5px] text-muted" x-text="result.note"></p>
-        <dl class="mt-4 grid grid-cols-2 gap-2 text-[11px]">
-          <div class="rounded-lg border border-line p-2"><dt class="text-faint">確認コード</dt><dd class="font-latin text-[16px] tracking-[0.2em] text-ink" x-text="result.code"></dd></div>
-          <div class="rounded-lg border border-line p-2"><dt class="text-faint">有効期限</dt><dd class="text-ink" x-text="result.expires_on"></dd></div>
-        </dl>
-        <p class="mt-3 text-[10.5px] text-faint">ご来店時にこの画面をスタッフにお見せください（この端末にだけ保存されています）</p>
-        <a href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener" class="mt-4 inline-block rounded-full bg-acc px-7 py-2.5 text-[12px] font-bold tracking-[0.1em] text-cta-ink">この特典でWEB予約する</a>
-        <p x-show="!todayDrawn" class="mt-3 text-[10.5px] text-muted">本日はまだ回せます <button type="button" @click="result = null" class="text-acc underline underline-offset-2">もう一度</button></p>
-      </div>
-    </template>
+    <p class="mt-2 text-[12px] text-muted">電話番号だけで1日1回。はじめての方とリピーターの方で、別々のガチャが出ます</p>
   </div>
-
-  <script>
-    function luxeGacha() {
-      var KEY = 'luxe.gacha';
-      function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) { return null; } }
-      // サーバの drawn_on（店舗ローカル = JST）と同じ日付で比べる（端末のタイムゾーンに依存させない）
-      function today() { return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }); }
-      var saved = load();
-      return {
-        result: saved, spinning: false, error: '',
-        get todayDrawn() { return !!(this.result && this.result.drawn_on === today()); },
-        draw: async function () {
-          var self = this;
-          if (this.todayDrawn) return;
-          this.spinning = true; this.error = '';
-          try {
-            var P = [['3000円OFF！',1],['1,000円OFF！',10],['500円OFF！',89]], r = Math.random()*100, pick = P[2];
-            for (var i = 0, acc = 0; i < P.length; i++) { acc += P[i][1]; if (r < acc) { pick = P[i]; break; } }
-            var ex = new Date(Date.now() + 3*864e5).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
-            var data = { label: pick[0], note: '他の特典との併用は出来ません', code: 'DEMO' + Math.random().toString(36).slice(2,6).toUpperCase(), expires_on: ex, drawn_on: '0000-00-00' };
-            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            setTimeout(function () {
-              self.result = data; self.spinning = false;
-              try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (_) {}
-            }, reduce ? 0 : 1400);
-          } catch (e) { this.error = e.message; this.spinning = false; }
-        },
-      };
-    }
-  </script>
+<style>
+.ag{max-width:420px;margin:0 auto;background:#fff;border:1px solid #cfe6ee;border-radius:18px;box-shadow:0 18px 40px rgba(18,48,58,.12);overflow:hidden;font-size:13px;color:#16343f}
+.ag-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e3f0f4;font-size:11px}
+.ag-hd b{font-size:12px;display:flex;align-items:center;gap:6px}.ag-hd b:before{content:"";width:7px;height:7px;border-radius:50%;background:#2fa9c6}
+.ag-pill{background:#e3f4f8;color:#1f7e98;border-radius:99px;padding:2px 8px;font-size:10px;font-weight:700;margin-left:6px}
+.ag-bd{padding:18px 18px 16px;text-align:center}
+.ag-eye{color:#1f7e98;font-size:10.5px;font-weight:700;letter-spacing:.08em}
+.ag-ttl{font-size:17px;font-weight:700;margin:4px 0 4px;letter-spacing:.04em}
+.ag-sub{color:#5a7580;font-size:11px;line-height:1.7}
+.ag-in{text-align:left;margin:14px 0 12px}.ag-in label{font-size:11px;font-weight:700}.ag-in small{color:#7f98a1;font-weight:400;margin-left:6px}
+.ag-in input{width:100%;margin-top:6px;border:1px solid #cfe2e8;border-radius:10px;padding:11px 12px;font-size:16px;letter-spacing:.08em;background:#f7fbfc;color:#16343f}
+.ag-err{color:#c0392b;font-size:11px;margin-top:4px}
+.ag-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:6px;border:0;border-radius:99px;padding:12px;font-weight:700;font-size:13.5px;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,#2fa9c6,#1f6f86);box-shadow:0 8px 18px rgba(31,111,134,.3);cursor:pointer;text-decoration:none}
+.ag-btn.ghost{background:#fff;color:#1f6f86;border:1px solid #bfdde6;box-shadow:none;margin-top:8px}
+.ag-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.ag-steps div{border:1px solid #dcebf0;border-radius:8px;padding:5px;font-size:10.5px;color:#7f98a1}.ag-steps .on{background:#e3f4f8;color:#1f6f86;font-weight:700;border-color:#bfe2ec}
+.ag-ft{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px solid #e3f0f4;font-size:10px;color:#8aa3ac}
+.ag-kind{display:flex;gap:10px;align-items:center;text-align:left;background:#eef8fb;border:1px solid #cfe9f0;border-radius:12px;padding:9px 12px;margin-bottom:12px}.ag-kind b{display:block;font-size:12.5px}.ag-kind span{font-size:10.5px;color:#5a7580}.ag-kind .ic{font-size:20px}
+.ag-kind.vip{background:#fbf6e8;border-color:#ecdcae}
+.ag-m{position:relative;width:210px;margin:4px auto 0}
+.ag-m svg{display:block;width:100%}
+.ag-cap{transition:transform .2s}
+.ag-shake .ag-dome{animation:agshake .12s linear infinite}
+@keyframes agshake{0%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}100%{transform:translate(0,0)}}
+.ag-knob{transform-origin:105px 262px;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+.ag-turn .ag-knob{transform:rotate(360deg)}
+.ag-out{opacity:0;transform:translateY(-30px);transition:all .6s cubic-bezier(.3,1.4,.5,1)}
+.ag-drop .ag-out{opacity:1;transform:translateY(0)}
+.ag-hint{color:#5a7580;font-size:11px;margin-top:8px}
+.ag-tap{color:#1f6f86;font-weight:700;font-size:12px;margin-top:10px;cursor:pointer;animation:agpulse 1.2s ease-in-out infinite}
+@keyframes agpulse{50%{opacity:.45}}
+.ag-hold{position:relative;overflow:hidden}.ag-hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.28)}
+.ag-big{position:relative;width:120px;height:120px;margin:18px auto 6px;cursor:pointer}
+.ag-big .h{position:absolute;left:0;right:0;height:60px;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .6s}
+.ag-big .t{top:0;border-radius:60px 60px 0 0;background:var(--c)}
+.ag-big .b{bottom:0;border-radius:0 0 60px 60px;background:#fff;border:2px solid #d7ebf1}
+.ag-big.op .t{transform:translate(-30px,-40px) rotate(-30deg);opacity:0}.ag-big.op .b{transform:translate(30px,40px) rotate(25deg);opacity:0}
+.ag-conf{position:absolute;left:50%;top:50%;width:7px;height:10px;border-radius:2px;opacity:0}
+.ag-big.op~.ag-conf,.ag-conf.go{animation:agconf .9s ease-out forwards}
+@keyframes agconf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(260deg)}}
+.ag-win{border-radius:14px;padding:16px;background:linear-gradient(160deg,#eaf7fb,#fff);border:1px solid #bfe2ec}
+.ag-win.r1{background:linear-gradient(160deg,#fff6dc,#fff);border-color:#ecd391}
+.ag-win .md{font-size:34px;line-height:1}.ag-win .rk{color:#1f7e98;font-weight:700;letter-spacing:.2em;font-size:11px;margin-top:6px}
+.ag-win .nm{font-size:24px;font-weight:700;margin:4px 0 2px;letter-spacing:.04em}.ag-win .ex{font-size:10.5px;color:#5a7580}
+.ag-bind{display:inline-block;margin-top:8px;background:#e3f4f8;color:#1f6f86;font-size:10.5px;border-radius:99px;padding:3px 10px}
+.ag-cta{margin-top:12px}.ag-fine{font-size:10px;color:#8aa3ac;margin-top:8px}
+.ag-prz{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}.ag-prz span{font-size:10px;border:1px solid #dcebf0;border-radius:99px;padding:2px 8px;color:#5a7580}
+.ag-spin{width:30px;height:30px;border:3px solid #d7ebf1;border-top-color:#2fa9c6;border-radius:50%;margin:24px auto 10px;animation:agsp .8s linear infinite}@keyframes agsp{to{transform:rotate(360deg)}}
+</style>
+  <div class="reveal ag" id="ag">
+    <div class="ag-hd"><b>来店ガチャ<span class="ag-pill">番号だけでOK</span></b><span>博多メンズエステ ACE</span></div>
+    <div class="ag-bd" id="ag-bd"></div>
+    <div class="ag-ft"><span>powered by メンエスなう</span><span>毎日1回・1番号につき当選1回</span></div>
+  </div>
+<script>
+(function(){
+  var PR={new:[{r:1,nm:"3,000円OFF",pc:5,c:"#f2c14e"},{r:2,nm:"1,000円OFF",pc:25,c:"#9fd6e4"},{r:3,nm:"500円OFF",pc:70,c:"#f3a6c0"}],
+          vip:[{r:1,nm:"延長30分無料",pc:10,c:"#f2c14e"},{r:2,nm:"指名料無料",pc:35,c:"#9fd6e4"},{r:3,nm:"500円OFF",pc:55,c:"#f3a6c0"}]};
+  var MD={1:"🥇",2:"🥈",3:"🥉"}, COLS=["#9fd6e4","#f3a6c0","#f2c14e","#7cc8b8","#c7b8f0","#2fa9c6","#f7d6e2","#bfe8f2","#f2c14e","#9fd6e4"];
+  var POS=[[62,70],[92,58],[122,64],[148,78],[70,98],[100,90],[130,96],[156,104],[84,120],[116,122]];
+  var bd=document.getElementById('ag-bd'), st={tel:'',kind:'new',prize:null};
+  function fmt(s){return String(s).replace(/(\d{3})(\d{3,4})(\d{4})/,"$1-$2-$3")}
+  function d(n){var x=new Date();x.setDate(x.getDate()+n);return (x.getMonth()+1)+'/'+x.getDate()+'('+'日月火水木金土'[x.getDay()]+')'}
+  function steps(i){return '<div class="ag-steps">'+['① 番号','② 回す','③ 予約'].map(function(t,k){return '<div class="'+(k==i?'on':'')+'">'+t+'</div>'}).join('')+'</div>'}
+  function kindBox(){return st.kind=='vip'
+    ?'<div class="ag-kind vip"><span class="ic">👑</span><div><b>おかえりなさい！ VIPガチャ</b><span>'+fmt(st.tel)+'・リピーターの方は景品が違います</span></div></div>'
+    :'<div class="ag-kind"><span class="ic">🦋</span><div><b>はじめまして！ 新規ガチャ</b><span>'+fmt(st.tel)+'・初めてのご来店特典</span></div></div>'}
+  function machine(){
+    var caps=POS.map(function(p,i){return '<g class="ag-cap"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="'+COLS[i]+'"/><path d="M'+(p[0]-13)+' '+p[1]+' a13 13 0 0 0 26 0z" fill="#fff" opacity=".85"/></g>'}).join('');
+    return '<div class="ag-m" id="ag-m"><svg viewBox="0 0 210 300"><defs><linearGradient id="agb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2fa9c6"/><stop offset="1" stop-color="#1f6f86"/></linearGradient><radialGradient id="agg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#e8f7fb" stop-opacity=".35"/><stop offset="1" stop-color="#bfe8f2" stop-opacity=".5"/></radialGradient></defs>'
+     +'<g class="ag-dome"><circle cx="105" cy="92" r="80" fill="#f3fbfd" stroke="#bfe2ec" stroke-width="3"/>'+caps+'<circle cx="105" cy="92" r="80" fill="url(#agg)"/><path d="M60 50 q20-22 48-26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/></g>'
+     +'<path d="M40 168 h130 l14 118 h-158z" fill="url(#agb)"/><rect x="34" y="160" width="142" height="14" rx="7" fill="#17566a"/>'
+     +'<text x="105" y="205" text-anchor="middle" fill="#e8f7fb" font-size="13" font-family="Georgia,serif" letter-spacing="4">ACE</text>'
+     +'<rect x="128" y="236" width="40" height="34" rx="6" fill="#12303a"/>'
+     +'<g class="ag-knob"><circle cx="105" cy="262" r="20" fill="#e8f7fb" stroke="#bfe2ec" stroke-width="3"/><rect x="101" y="246" width="8" height="32" rx="4" fill="#2fa9c6"/></g>'
+     +'<g class="ag-out"><circle cx="148" cy="256" r="11" fill="'+(st.prize?st.prize.c:'#f2c14e')+'"/><path d="M137 256 a11 11 0 0 0 22 0z" fill="#fff"/></g></svg></div>'}
+  function pick(k){var a=PR[k],t=0,r;a.forEach(function(p){t+=p.pc});r=Math.random()*t;for(var i=0;i<a.length;i++){r-=a[i].pc;if(r<0)return a[i]}return a[a.length-1]}
+  function gate(err){
+    bd.innerHTML='<p class="ag-eye">'+d(0)+' の運試し</p><p class="ag-ttl">電話番号を入れてガチャへ</p><p class="ag-sub">毎日1回・ログイン不要。番号で新規かリピーターかを判定し、<br>それぞれのガチャが出ます</p>'
+     +'<div class="ag-in"><label for="ag-tel">電話番号<small>予約のお電話に使う番号</small></label><input id="ag-tel" type="tel" inputmode="numeric" placeholder="09012345678" value="'+st.tel+'">'+(err?'<p class="ag-err">番号を10〜11桁で入れてください</p>':'')+'</div>'
+     +'<button class="ag-btn" id="ag-go">🎁 ガチャへ進む</button>'+steps(0);
+    var go=function(){var v=document.getElementById('ag-tel').value.replace(/[^\d]/g,'');if(v.length<10||v.length>11)return gate(true);st.tel=v;judge()};
+    document.getElementById('ag-go').onclick=go;document.getElementById('ag-tel').onkeydown=function(e){if(e.key==='Enter')go()};
+  }
+  function judge(){
+    bd.innerHTML='<div class="ag-spin"></div><p class="ag-sub">'+fmt(st.tel)+' を確認中…<br><small>メンエスなうの来店履歴と照合しています</small></p>';
+    setTimeout(function(){st.kind=(parseInt(st.tel.slice(-1),10)%3===0)?'vip':'new';spin()},1000);
+  }
+  function spin(){
+    st.prize=pick(st.kind);
+    bd.innerHTML=kindBox()+machine()+'<button class="ag-btn ag-hold" id="ag-hold" style="margin-top:12px"><i></i>長押しで回す</button><p class="ag-hint">1.5秒押し続けると回ります</p>'
+     +'<div class="ag-prz">'+PR[st.kind].map(function(p){return '<span>'+p.r+'等 '+p.nm+'</span>'}).join('')+'</div>'+steps(1);
+    var b=document.getElementById('ag-hold'),bar=b.querySelector('i'),m=document.getElementById('ag-m'),t0=0,raf=0;
+    function down(e){e.preventDefault();t0=performance.now();m.classList.add('ag-shake');tick()}
+    function tick(){var p=Math.min(1,(performance.now()-t0)/1500);bar.style.width=(p*100)+'%';if(p>=1){fire();return}raf=requestAnimationFrame(tick)}
+    function up(){if(!t0)return;cancelAnimationFrame(raf);t0=0;bar.style.width='0';m.classList.remove('ag-shake')}
+    function fire(){t0=0;b.disabled=true;m.classList.remove('ag-shake');m.classList.add('ag-turn');try{navigator.vibrate&&navigator.vibrate([80,40,120])}catch(_){}
+      setTimeout(function(){m.classList.add('ag-drop');b.outerHTML='<p class="ag-tap" id="ag-open">👆 カプセルをタップして開ける</p>';document.querySelector('.ag-hint').textContent='カプセルが出てきた…';document.getElementById('ag-open').onclick=open;m.onclick=open},900)}
+    b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,up)});
+  }
+  function open(){
+    var conf='';for(var i=0;i<26;i++){var a=i/26*Math.PI*2,u=70+i%5*22;conf+='<span class="ag-conf" style="--dx:'+(Math.cos(a)*u)+'px;--dy:'+(Math.sin(a)*u-40)+'px;background:'+['#2fa9c6','#f2c14e','#f3a6c0','#9fd6e4','#fff'][i%5]+'"></span>'}
+    bd.innerHTML=kindBox()+'<div style="position:relative"><div class="ag-big" id="ag-big" style="--c:'+st.prize.c+'"><div class="h t"></div><div class="h b"></div></div>'+conf+'</div><p class="ag-tap" id="ag-tap">👆 タップで開封</p>';
+    var big=document.getElementById('ag-big'),f=function(){big.classList.add('op');document.getElementById('ag-tap').style.visibility='hidden';try{navigator.vibrate&&navigator.vibrate([200,100,300])}catch(_){}setTimeout(won,900)};
+    big.onclick=f;document.getElementById('ag-tap').onclick=f;
+  }
+  function won(){
+    var p=st.prize;
+    bd.innerHTML='<div class="ag-win r'+p.r+'"><div class="md">'+MD[p.r]+'</div><p class="rk">'+p.r+'等'+(st.kind=='vip'?'・VIP':'')+'</p><p class="nm">'+p.nm+'</p><p class="ex">'+d(3)+'まで・ACE（エース）</p><span class="ag-bind">✓ '+fmt(st.tel)+' に紐付けました</span></div>'
+     +'<div class="ag-cta"><a class="ag-btn" href="https://men-esthe.co.jp/store/h5eH74jG/" target="_blank" rel="noopener">📅 このクーポンでWEB予約</a><a class="ag-btn ghost" href="tel:09038558642">📞 電話で予約（「ガチャ'+p.r+'等で」と伝える）</a></div>'
+     +'<p class="ag-fine">どちらでも、お店が番号を見てクーポンを承認します</p>'+steps(2)
+     +'<p style="margin-top:10px"><button class="ag-tap" style="border:0;background:none;animation:none" id="ag-again">↻ デモなのでもう一度回す</button></p>';
+    document.getElementById('ag-again').onclick=function(){gate(false)};
+  }
+  gate(false);
+})();
+</script>
 </section>
+
 
 
 
@@ -1000,7 +1053,7 @@
 
 
 
-<section class="mt-28 bg-page2 py-24 lg:mt-36 lg:py-32">
+<section class="mt-28 bg-page2 py-24 lg:mt-36 lg:py-32" style="background:linear-gradient(rgba(242,248,250,.62),rgba(242,248,250,.72)),url(/mn-demo/ace/img/concept.jpg) center/cover">
   <div class="mx-auto px-6 max-w-3xl text-center">
     <div class="reveal">
       <p class="px-eyebrow font-latin text-[11px] font-semibold tracking-[0.32em] text-acc">Private Room</p>
@@ -1061,7 +1114,7 @@
   <ol class="grid gap-20 lg:gap-32">
     <li class="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
       <div class="reveal px-zoom mx-auto w-full max-w-[420px] overflow-hidden rounded-card lg:max-w-none">
-        <img src="https://men-esthe.co.jp/static/img/sites/paxs/promise-access.webp" alt="" aria-hidden="true" loading="lazy" class="aspect-[4/5] w-full object-cover">
+        <img src="/mn-demo/ace/img/promise-access.svg" alt="" aria-hidden="true" loading="lazy" class="aspect-[4/5] w-full object-cover">
       </div>
       <div class="reveal">
         <p class="flex items-baseline gap-4"><span class="font-latin text-[44px] font-light leading-none text-acc lg:text-[64px]">01</span><span class="font-latin text-[11px] font-semibold tracking-[0.3em] text-muted">ACCESS</span></p>
@@ -1076,12 +1129,12 @@
         <p class="mt-5 max-w-md text-[14px] leading-[2.1] tracking-[0.04em] text-muted">恋人の部屋を訪れたような空間で、日頃の疲れをゆっくりとほどいてください。</p>
       </div>
       <div class="reveal px-zoom order-1 overflow-hidden rounded-card lg:order-2">
-        <img src="https://men-esthe.co.jp/static/img/sites/paxs/promise-private.webp" alt="" aria-hidden="true" loading="lazy" class="aspect-[3/2] w-full object-cover">
+        <img src="/mn-demo/ace/img/promise-private.svg" alt="" aria-hidden="true" loading="lazy" class="aspect-[3/2] w-full object-cover">
       </div>
     </li>
     <li class="grid items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-20 lg:pl-[8%]">
       <div class="reveal px-zoom mx-auto w-full max-w-[360px] overflow-hidden rounded-card lg:max-w-none">
-        <img src="https://men-esthe.co.jp/static/img/sites/paxs/promise-care.webp" alt="" aria-hidden="true" loading="lazy" class="aspect-[4/5] w-full object-cover">
+        <img src="/mn-demo/ace/img/promise-care.svg" alt="" aria-hidden="true" loading="lazy" class="aspect-[4/5] w-full object-cover">
       </div>
       <div class="reveal">
         <p class="flex items-baseline gap-4"><span class="font-latin text-[44px] font-light leading-none text-acc lg:text-[64px]">03</span><span class="font-latin text-[11px] font-semibold tracking-[0.3em] text-muted">THERAPIST</span></p>
@@ -1095,7 +1148,7 @@
 
 
 <section class="mt-28 lg:relative lg:isolate lg:mt-36 lg:flex lg:min-h-[36vw] lg:flex-col lg:justify-center lg:overflow-hidden">
-  <img src="https://men-esthe.co.jp/static/img/sites/paxs/closing.webp" alt="" aria-hidden="true" loading="lazy"
+  <img src="/mn-demo/ace/img/closing.jpg" alt="" aria-hidden="true" loading="lazy"
        class="aspect-[3/2] w-full object-cover object-right lg:absolute lg:object-right-top lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full">
   <p class="px-6 pt-2 text-right text-[10px] tracking-[0.12em] text-faint lg:absolute lg:bottom-5 lg:right-6 lg:rounded-full lg:bg-page/80 lg:px-2.5 lg:py-0.5 lg:text-ink">※画像はイメージです</p>
   <div class="reveal mx-auto max-w-6xl px-6 py-16 lg:w-full lg:py-40">
